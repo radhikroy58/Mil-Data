@@ -12,6 +12,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Organize Android folder structure
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/com/bdmess/mealmanager app/src/main/res/values
+          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/AndroidManifest.xml
+          [ -f MainActivity.java ] && mv MainActivity.java app/src/main/java/com/bdmess/mealmanager/MainActivity.java
+          [ -f index.html ] && mv index.html app/src/main/assets/index.html
+          [ -f strings.xml ] && mv strings.xml app/src/main/res/values/strings.xml
+          if [ -f "build (1).gradle" ]; then
+            if grep -q "applicationId" "build.gradle"; then
+              mv "build.gradle" app/build.gradle
+              mv "build (1).gradle" build.gradle
+            else
+              mv "build (1).gradle" app/build.gradle
+            fi
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
