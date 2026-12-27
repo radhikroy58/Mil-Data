@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -22,6 +23,8 @@
     --success-soft: #d1fae5;
     --warn: #b45309;
     --warn-soft: #fef3c7;
+    --rice: #7c3aed;
+    --rice-soft: #ede9fe;
     --radius: 14px;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
@@ -32,8 +35,9 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", "Segoe UI", Roboto, sans-serif;
-    font-size: 15px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-x: hidden;
   }
   body { padding-bottom: 84px; }
 
@@ -43,7 +47,7 @@
     z-index: 30;
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: #fff;
-    padding: 14px 16px 12px;
+    padding: 12px 14px 10px;
     box-shadow: 0 2px 12px rgba(15, 118, 110, 0.25);
   }
   .header-top {
@@ -54,21 +58,21 @@
     max-width: 720px;
     margin: 0 auto;
   }
-  .header-title { font-size: 18px; font-weight: 700; margin: 0; }
-  .header-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+  .header-title { font-size: 17px; font-weight: 700; margin: 0; }
+  .header-sub { font-size: 11px; opacity: 0.92; margin-top: 2px; }
   .rate-badge {
     background: rgba(255,255,255,0.18);
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
   }
 
   .container {
     max-width: 720px;
     margin: 0 auto;
-    padding: 12px;
+    padding: 10px;
   }
 
   .view { display: none; }
@@ -78,42 +82,50 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
     box-shadow: var(--shadow);
   }
 
   .banner {
     border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13px;
+    padding: 9px 11px;
+    font-size: 12px;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .banner.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fcd34d; }
   .banner.ok { background: var(--success-soft); color: #065f46; border: 1px solid #6ee7b7; }
+  .save-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.65);
+  }
 
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
   .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .grow { flex: 1; min-width: 0; }
 
   label.field-label {
     display: block;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     color: var(--muted);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   input[type="text"], input[type="number"], input[type="date"], input[type="month"], select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 10px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 15px;
+    font-size: 14px;
     background: #fff;
     color: var(--text);
     outline: none;
@@ -125,128 +137,223 @@
     border: none;
     cursor: pointer;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    transition: transform 0.08s ease, opacity 0.15s ease;
+    transition: transform 0.08s ease;
   }
   button:active { transform: scale(0.97); }
-  .btn-primary { background: var(--primary); color: #fff; padding: 11px 16px; }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .btn-soft { background: var(--primary-soft); color: var(--primary-dark); padding: 9px 12px; }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 9px 12px; }
-  .btn-danger { background: var(--danger-soft); color: var(--danger); padding: 8px 12px; }
+  .btn-primary { background: var(--primary); color: #fff; padding: 10px 14px; }
+  .btn-soft { background: var(--primary-soft); color: var(--primary-dark); padding: 8px 11px; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 8px 11px; }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); padding: 8px 11px; }
+  .btn-rice { background: var(--rice-soft); color: var(--rice); padding: 6px 10px; font-size: 12px; }
   .btn-block { width: 100%; }
+
+  .rule-strip {
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+
+  .filter-pills { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
   }
   @media (min-width: 540px) {
-    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
   .kpi {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px;
     box-shadow: var(--shadow);
+    min-width: 0;
   }
-  .kpi-label { font-size: 12px; color: var(--muted); }
-  .kpi-val { font-size: 19px; font-weight: 700; margin-top: 2px; color: var(--text); }
+  .kpi-label { font-size: 11px; color: var(--muted); }
+  .kpi-val { font-size: 17px; font-weight: 700; margin-top: 2px; color: var(--text); word-break: break-word; }
   .kpi-val.pos { color: var(--success); }
   .kpi-val.neg { color: var(--danger); }
+  .kpi-val.rice { color: var(--rice); }
 
   .boarder-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 11px 12px;
+    padding: 10px;
     margin-bottom: 8px;
     box-shadow: var(--shadow);
+    overflow: hidden;
   }
+  .boarder-card.meal-off { opacity: 0.78; background: #f8fafc; }
   .boarder-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    gap: 8px;
+    margin-bottom: 7px;
+    gap: 6px;
   }
-  .boarder-name { font-weight: 700; font-size: 15px; }
+  .boarder-name {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 4px;
+  }
+  .boarder-name-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
   .boarder-id {
     display: inline-block;
     background: var(--primary-soft);
     color: var(--primary-dark);
     font-size: 11px;
     font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .edit-name-btn {
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .boarder-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: #f0fdfa;
     padding: 2px 7px;
     border-radius: 999px;
-    margin-right: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
-  .boarder-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
+  /* Responsive 4-column meal grid — zero overflow on narrow phones */
   .meal-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
   }
   .meal-box {
     background: #f8fafc;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 6px 4px;
+    border-radius: 9px;
+    padding: 5px 2px;
     text-align: center;
+    min-width: 0;
   }
-  .meal-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .meal-box.free-box { background: #faf5ff; border-color: #ddd6fe; }
+  .meal-label {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .stepper {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2px;
+    gap: 1px;
   }
   .step-btn {
-    width: 26px;
-    height: 28px;
+    width: 22px;
+    height: 26px;
     padding: 0;
     background: #fff;
     border: 1px solid var(--border);
     color: var(--text);
-    border-radius: 7px;
-    font-size: 16px;
+    border-radius: 6px;
+    font-size: 15px;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
-  .step-val { font-weight: 700; font-size: 14px; min-width: 18px; text-align: center; }
+  .step-val {
+    font-weight: 700;
+    font-size: 13px;
+    min-width: 14px;
+    text-align: center;
+    flex: 1;
+  }
+
+  .rice-row {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .rice-badge { color: var(--rice); font-weight: 700; }
+  .rice-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--rice-soft);
+    padding: 2px 4px;
+    border-radius: 8px;
+  }
+  .rice-stepper .step-btn { width: 24px; height: 24px; border-color: #c4b5fd; color: var(--rice); }
 
   .sticky-save {
     position: sticky;
-    bottom: 68px;
+    bottom: 66px;
     z-index: 20;
-    background: rgba(241, 245, 249, 0.92);
+    background: rgba(241, 245, 249, 0.94);
     backdrop-filter: blur(6px);
-    padding: 8px 0 4px;
+    padding: 7px 0 3px;
   }
 
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
-    min-width: 440px;
+    font-size: 12px;
+    min-width: 500px;
   }
   th, td {
-    padding: 9px 8px;
+    padding: 8px 6px;
     border-bottom: 1px solid var(--border);
     text-align: left;
     white-space: nowrap;
   }
-  th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 12px; }
+  th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 11px; }
   td.num, th.num { text-align: right; }
   .pos { color: var(--success); font-weight: 700; }
   .neg { color: var(--danger); font-weight: 700; }
+  .rice-txt { color: var(--rice); font-weight: 700; }
 
   .bottom-nav {
     position: fixed;
@@ -258,7 +365,7 @@
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    height: 64px;
+    height: 62px;
     box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
   }
   .nav-btn {
@@ -274,21 +381,21 @@
     font-weight: 600;
     padding: 4px;
   }
-  .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+  .nav-btn .ico { font-size: 17px; line-height: 1.1; }
   .nav-btn.active { color: var(--primary); background: #f0fdfa; }
 
   .toast {
     position: fixed;
-    top: 76px;
+    top: 72px;
     left: 50%;
     transform: translateX(-50%) translateY(-16px);
     background: #0f172a;
     color: #fff;
-    padding: 10px 16px;
+    padding: 9px 15px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    z-index: 90;
+    z-index: 95;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -300,8 +407,8 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    z-index: 80;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 90;
     display: none;
     align-items: center;
     justify-content: center;
@@ -313,54 +420,26 @@
     border-radius: 16px;
     max-width: 380px;
     width: 100%;
-    padding: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
   }
   .modal-title { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
-  .modal-text { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+  .modal-text { font-size: 13px; color: var(--text); margin: 0 0 14px; white-space: pre-line; line-height: 1.5; }
 
   .boarder-edit-row {
     display: grid;
-    grid-template-columns: 36px 1fr 120px;
-    gap: 6px;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .small-muted { font-size: 12px; color: var(--muted); }
-  .section-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
-  .save-pill {
-    display: inline-flex;
-    align-items: center;
+    grid-template-columns: 30px 1fr 96px 34px;
     gap: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--success-soft);
-    color: #065f46;
+    align-items: center;
+    margin-bottom: 7px;
   }
-  .save-pill.syncing { background: var(--warn-soft); color: var(--warn); }
-  .filter-pills { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-  .pill-btn {
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    border: 1px solid var(--border);
-  }
-  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .edit-name-btn {
-    background: transparent;
-    color: var(--primary);
-    padding: 2px 6px;
+  .icon-del-btn {
+    background: var(--danger-soft);
+    color: var(--danger);
+    height: 36px;
+    padding: 0;
     font-size: 13px;
-    border-radius: 6px;
-    margin-left: 4px;
   }
-  .edit-name-btn:hover { background: var(--primary-soft); }
-  .boarder-card.meal-off { opacity: 0.72; background: #f8fafc; }
   .script-pre {
     background: #0f172a;
     color: #e2e8f0;
@@ -368,11 +447,35 @@
     border-radius: 10px;
     font-size: 11px;
     overflow-x: auto;
-    max-height: 180px;
+    max-height: 200px;
     margin: 8px 0 0;
     white-space: pre;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+  .small-muted { font-size: 11px; color: var(--muted); }
+  .section-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+  .guest-note {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9a3412;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+    padding: 3px 7px;
+    border-radius: 7px;
+  }
+  .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .sub-tab-btn {
+    padding: 9px 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sub-tab-btn.rice-active { background: var(--rice); color: #fff; border-color: var(--rice); }
 </style>
 </head>
 <body>
@@ -383,7 +486,7 @@
       <h1 class="header-title" id="headerMessName">আমাদের মেস</h1>
       <div class="header-sub" id="headerDateSub">মিল ম্যানেজার হিসাব খাতা</div>
     </div>
-    <div class="rate-badge" id="headerRateBadge">দিনে ৩০ টাকা</div>
+    <div class="rate-badge" id="headerRateBadge">পূর্ণ ৩০৳ • হাফ ২০৳</div>
   </div>
 </header>
 
@@ -393,14 +496,14 @@
     <div id="routineBanner" class="banner warn"></div>
 
     <div class="card">
-      <div class="row-between" style="margin-bottom: 10px;">
+      <div class="row-between" style="margin-bottom: 8px;">
         <div class="grow">
           <label class="field-label" for="dailyDate">তারিখ নির্বাচন করুন</label>
           <input type="date" id="dailyDate" />
         </div>
-        <div style="min-width: 110px;">
-          <label class="field-label">মোট মিল / চার্জ</label>
-          <div id="dailyQuickTotals" style="font-weight: 700; font-size: 14px; padding: 9px 0;">0 | 0৳</div>
+        <div style="text-align: right; min-width: 118px;">
+          <label class="field-label">মিল | চাল | বাজার</label>
+          <div id="dailyQuickTotals" style="font-weight: 700; font-size: 12px; padding: 8px 0;">0 | 0 পট | 0৳</div>
         </div>
       </div>
       <div class="row" style="margin-bottom: 8px;">
@@ -409,63 +512,148 @@
       </div>
       <input type="text" id="dailySearch" placeholder="🔍 বর্ডারের নাম বা আইডি খুঁজুন..." />
       <div class="filter-pills">
-        <button type="button" class="pill-btn active" data-filter="all">সবাই (২৫)</button>
+        <button type="button" class="pill-btn active" data-filter="all" id="pillAll">সবাই</button>
+        <button type="button" class="pill-btn" data-filter="active">উপস্থিত</button>
         <button type="button" class="pill-btn" data-filter="guest">গেষ্ট আছে</button>
         <button type="button" class="pill-btn" data-filter="off">মিল বন্ধ</button>
+      </div>
+      <div class="rule-strip" id="ruleStripText">
+        হিসাব নিয়ম: <strong>সকাল</strong> ফ্রি (শুধু চাল পট) • <strong>দুপুর+রাত</strong> = ৩০৳ • <strong>শুধু দুপুর</strong> বা <strong>শুধু রাত</strong> = ২০৳ • সব ০ হলে <strong>০৳</strong>
       </div>
     </div>
 
     <div id="boarderDailyList"></div>
 
     <div class="sticky-save">
-      <button type="button" class="btn-primary btn-block" id="btnSaveDaily">আজকের ২৫ জনের হিসাব সেভ করুন</button>
+      <button type="button" class="btn-primary btn-block" id="btnSaveDaily">আজকের হিসাব সেভ করুন</button>
     </div>
   </section>
 
-  <!-- TAB 2: DEPOSITS -->
+  <!-- TAB 2: DEPOSITS (MONEY + RICE) -->
   <section id="view-deposits" class="view">
-    <div class="card">
-      <h2 class="section-title">নতুন টাকা জমা (Deposit)</h2>
-      <div class="row" style="margin-bottom: 10px;">
-        <div class="grow">
-          <label class="field-label" for="depDate">তারিখ</label>
-          <input type="date" id="depDate" />
-        </div>
-        <div class="grow">
-          <label class="field-label" for="depBoarder">বর্ডার</label>
-          <select id="depBoarder"></select>
-        </div>
-      </div>
-      <div class="row" style="margin-bottom: 10px;">
-        <div class="grow">
-          <label class="field-label" for="depAmount">টাকার পরিমাণ</label>
-          <input type="number" id="depAmount" min="0" step="1" placeholder="যেমন: 1000" />
-        </div>
-        <div class="grow">
-          <label class="field-label" for="depNote">মাধ্যম / মন্তব্য</label>
-          <input type="text" id="depNote" placeholder="বিকাশ / নগদ / ক্যাশ" />
-        </div>
-      </div>
-      <button type="button" class="btn-primary btn-block" id="btnAddDeposit">জমা এন্ট্রি করুন</button>
+    <div class="sub-tabs">
+      <button type="button" class="sub-tab-btn active" id="subTabMoney">💰 টাকা জমা</button>
+      <button type="button" class="sub-tab-btn" id="subTabRice">🍚 চাল জমা (পট)</button>
     </div>
 
+    <!-- MONEY DEPOSIT PANEL -->
+    <div id="panelDepositMoney">
+      <div class="card">
+        <h2 class="section-title">নতুন টাকা জমা / সমন্বয় (নেগেটিভও দেওয়া যাবে)</h2>
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="grow">
+            <label class="field-label" for="depDate">তারিখ</label>
+            <input type="date" id="depDate" />
+          </div>
+          <div class="grow">
+            <label class="field-label" for="depBoarder">বর্ডার</label>
+            <select id="depBoarder"></select>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="grow">
+            <label class="field-label" for="depAmount">টাকার পরিমাণ (+ জমা / - কর্তন)</label>
+            <input type="number" id="depAmount" step="1" placeholder="যেমন: 1000 বা -200" />
+          </div>
+          <div class="grow">
+            <label class="field-label" for="depNote">মাধ্যম / মন্তব্য</label>
+            <input type="text" id="depNote" placeholder="বিকাশ / নগদ / ক্যাশ" />
+          </div>
+        </div>
+        <button type="button" class="btn-primary btn-block" id="btnAddDeposit">টাকা জমা এন্ট্রি করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <h2 class="section-title" style="margin: 0;">টাকা জমার তালিকা</h2>
+          <span class="small-muted" id="depListCount">0 টি</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>তারিখ</th>
+                <th>বর্ডার</th>
+                <th>মন্তব্য</th>
+                <th class="num">টাকা</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="depositTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RICE DEPOSIT PANEL -->
+    <div id="panelDepositRice" style="display:none;">
+      <div class="card">
+        <h2 class="section-title" style="color:var(--rice);">নতুন চাল জমা / সমন্বয় (পট হিসাব)</h2>
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="grow">
+            <label class="field-label" for="riceDepDate">তারিখ</label>
+            <input type="date" id="riceDepDate" />
+          </div>
+          <div class="grow">
+            <label class="field-label" for="riceDepBoarder">বর্ডার</label>
+            <select id="riceDepBoarder"></select>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="grow">
+            <label class="field-label" for="riceDepPot">চালের পরিমাণ (পট: + জমা / - কর্তন)</label>
+            <input type="number" id="riceDepPot" step="0.5" placeholder="যেমন: 10 বা -2" />
+          </div>
+          <div class="grow">
+            <label class="field-label" for="riceDepNote">মন্তব্য</label>
+            <input type="text" id="riceDepNote" placeholder="বস্তা / পট জমা" />
+          </div>
+        </div>
+        <button type="button" class="btn-primary btn-block" id="btnAddRiceDeposit" style="background:var(--rice);">চাল জমা এন্ট্রি করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <h2 class="section-title" style="margin: 0;">চাল জমার তালিকা</h2>
+          <span class="small-muted" id="riceDepListCount">0 টি</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>তারিখ</th>
+                <th>বর্ডার</th>
+                <th>মন্তব্য</th>
+                <th class="num">চাল (পট)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="riceDepositTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOARDER-WISE COMBINED BALANCE CARD (MONEY & RICE) -->
     <div class="card">
       <div class="row-between" style="margin-bottom: 8px;">
-        <h2 class="section-title" style="margin: 0;">সাম্প্রতিক জমা তালিকা</h2>
-        <span class="small-muted" id="depListCount">0 টি</span>
+        <h2 class="section-title" style="margin: 0;">বর্ডারভিত্তিক জমা বনাম খরচ (সর্বমোট)</h2>
+        <span class="small-muted">নেগেটিভ = বাকি</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>তারিখ</th>
               <th>বর্ডার</th>
-              <th>মন্তব্য</th>
-              <th class="num">টাকা</th>
-              <th></th>
+              <th class="num">টাকা জমা</th>
+              <th class="num">টাকা খরচ</th>
+              <th class="num">টাকা ব্যালেন্স</th>
+              <th class="num">চাল জমা</th>
+              <th class="num">চাল খরচ</th>
+              <th class="num">চাল ব্যালেন্স</th>
             </tr>
           </thead>
-          <tbody id="depositTableBody"></tbody>
+          <tbody id="combinedBalanceTableBody"></tbody>
         </table>
       </div>
     </div>
@@ -484,7 +672,11 @@
         <div class="kpi-val" id="kpiTotalMeals">0</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">মোট চার্জ</div>
+        <div class="kpi-label">চাল খরচ / ব্যালেন্স</div>
+        <div class="kpi-val rice" id="kpiTotalRice">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">মোট বাজার</div>
         <div class="kpi-val" id="kpiTotalCharge">0৳</div>
       </div>
       <div class="kpi">
@@ -498,9 +690,21 @@
     </div>
 
     <div class="card">
+      <h2 class="section-title">যেকোনো দিনের হিসাব রিসেট / পুনরায় এন্ট্রি</h2>
+      <div class="row">
+        <div class="grow">
+          <input type="date" id="manageDayDate" />
+        </div>
+        <button type="button" class="btn-soft" id="btnEditSelectedDay">এডিট করুন</button>
+        <button type="button" class="btn-danger" id="btnResetSelectedDay">রিসেট দিন</button>
+      </div>
+      <div id="manageDayInfo" class="small-muted" style="margin-top: 6px;"></div>
+    </div>
+
+    <div class="card">
       <div class="row-between" style="margin-bottom: 8px;">
-        <h2 class="section-title" style="margin: 0;">২৫ জন বর্ডারের মাসিক হিসাব</h2>
-        <button type="button" class="btn-soft" id="btnQuickExportSummary">CSV</button>
+        <h2 class="section-title" style="margin: 0;" id="summaryTableHeading">বর্ডারদের মাসিক হিসাব</h2>
+        <button type="button" class="btn-soft" id="btnQuickExportHajira">হাজিরা CSV</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -509,45 +713,44 @@
               <th>নাম</th>
               <th class="num">দিন</th>
               <th class="num">স/দু/রা/গে</th>
-              <th class="num">মিল</th>
-              <th class="num">চার্জ</th>
+              <th class="num">চাল (খ/ব্যা)</th>
+              <th class="num">বাজার</th>
               <th class="num">জমা</th>
-              <th class="num">ব্যালেন্স</th>
+              <th class="num">৳ ব্যালেন্স</th>
             </tr>
           </thead>
           <tbody id="summaryTableBody"></tbody>
         </table>
       </div>
-      <div class="small-muted" style="margin-top: 8px;">(+) মানে বর্ডার পাবে, (−) মানে বর্ডারের বাকি আছে।</div>
+      <div class="small-muted" style="margin-top: 6px;">(+) মানে বর্ডার পাবে, (−) মানে বর্ডারের বাকি আছে।</div>
     </div>
   </section>
 
   <!-- TAB 4: EXPORT & SETTINGS -->
   <section id="view-settings" class="view">
     <div class="card">
-      <h2 class="section-title">Google Sheets এক্সপোর্ট (CSV)</h2>
-      <p class="small-muted" style="margin-top: 0;">বাংলা ফন্টসহ UTF-8-SIG ফরম্যাটে ডাউনলোড হবে। Google Sheets → File → Import থেকে আপলোড করুন।</p>
-      <div style="margin-bottom: 10px;">
+      <h2 class="section-title">Google Sheets এক্সপোর্ট (বাংলা হাজিরা খাতা CSV)</h2>
+      <p class="small-muted" style="margin-top: 0;">১–৩১ তারিখ অনুযায়ী হাজিরা খাতার মতো ম্যাট্রিক্স CSV (UTF-8-SIG বাংলা ফন্টসহ)।</p>
+      <div style="margin-bottom: 8px;">
         <label class="field-label" for="exportMonth">মাস</label>
         <input type="month" id="exportMonth" />
       </div>
+      <div class="row" style="margin-bottom: 6px;">
+        <button type="button" class="btn-primary grow" id="btnExportHajira">হাজিরা খাতা CSV (১-৩১)</button>
+      </div>
       <div class="row">
-        <button type="button" class="btn-primary grow" id="btnExportDaily">দৈনিক হিসাব CSV</button>
-        <button type="button" class="btn-soft grow" id="btnExportSummary">মাসিক সারাংশ CSV</button>
+        <button type="button" class="btn-soft grow" id="btnExportDaily">দৈনিক বিস্তারিত CSV</button>
+        <button type="button" class="btn-outline grow" id="btnExportSummary">মাসিক সারাংশ CSV</button>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="section-title">Google Sheets লাইভ সিঙ্ক (Webhook)</h2>
-      <p class="small-muted" style="margin-top: 0;">Google Sheet-এ Apps Script বসিয়ে Web App URL দিলে সরাসরি ডাটা পাঠানো যাবে। অফলাইনে থাকলেও ফোনে অটো-সেভ থাকবে।</p>
+      <h2 class="section-title">Google Sheets লাইভ সিঙ্ক (আগের হিসাবসহ যুক্ত হবে)</h2>
+      <p class="small-muted" style="margin-top: 0;">সিঙ্ক করলে আগের দিনের/মাসের হিসাব মুছে যাবে না—নতুন হিসাব ও মোট হিসাব স্বয়ংক্রিয়ভাবে যুক্ত/আপডেট হবে।</p>
       <div style="margin-bottom: 8px;">
         <label class="field-label" for="setWebhookUrl">Google Apps Script Web App URL</label>
         <input type="text" id="setWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
-      <label class="row" style="font-size:13px; margin-bottom:10px; cursor:pointer;">
-        <input type="checkbox" id="setAutoSync" style="width:auto;" />
-        <span>প্রতি পরিবর্তনে অটো-সিঙ্ক চেষ্টা করুন</span>
-      </label>
       <div class="row" style="margin-bottom: 8px;">
         <button type="button" class="btn-primary grow" id="btnSyncSheetNow">এখনই Google Sheets-এ সিঙ্ক করুন</button>
         <button type="button" class="btn-outline" id="btnToggleScript">স্ক্রিপ্ট দেখুন</button>
@@ -561,34 +764,65 @@
         <pre class="script-pre" id="appsScriptCode">function doPost(e) {
   var data = JSON.parse(e.postData.contents);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("Summary") || ss.insertSheet("Summary");
-  sheet.clear();
-  sheet.appendRow(["আইডি","নাম","দিন","সকাল","দুপুর","রাত","গেষ্ট","মোট মিল","চার্জ","জমা","ব্যালেন্স"]);
-  (data.summary || []).forEach(function(r) {
-    sheet.appendRow([r.id, r.name, r.days, r.morning, r.noon, r.night, r.guest, r.totalMeals, r.totalCharge, r.totalDeposit, r.balance]);
+
+  // 1) Daily_Log: আগের সব হিসাব রাখে ও নতুন/আপডেট হিসাব যুক্ত করে
+  var dailySheet = ss.getSheetByName("Daily_Log") || ss.insertSheet("Daily_Log");
+  if (dailySheet.getLastRow() === 0) {
+    dailySheet.appendRow(["তারিখ","আইডি","নাম","সকাল","দুপুর","রাত","গেষ্ট","চাল (পট)","বাজার (৳)"]);
+  }
+  var existingDaily = dailySheet.getDataRange().getValues();
+  var keyRow = {};
+  for (var i = 1; i < existingDaily.length; i++) {
+    keyRow[existingDaily[i][0] + "|" + existingDaily[i][1]] = i + 1;
+  }
+  (data.dailyRows || []).forEach(function(r) {
+    var k = r.date + "|" + r.id;
+    var rowVals = [r.date, r.id, r.name, r.morning, r.noon, r.night, r.guest, r.rice, r.charge];
+    if (keyRow[k]) {
+      dailySheet.getRange(keyRow[k], 1, 1, 9).setValues([rowVals]);
+    } else {
+      dailySheet.appendRow(rowVals);
+    }
   });
-  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+
+  // 2) Hajira_Khata: মাসের হাজিরা খাতা ও সর্বমোট হিসাব
+  var tabName = "Hajira_" + (data.month || "Current");
+  var hSheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+  hSheet.clear();
+  if (data.hajiraMatrix && data.hajiraMatrix.length > 0) {
+    hSheet.getRange(1, 1, data.hajiraMatrix.length, data.hajiraMatrix[0].length).setValues(data.hajiraMatrix);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ok:true, syncedAt: new Date().toISOString()}))
+    .setMimeType(ContentService.MimeType.JSON);
 }</pre>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="section-title">মেস সেটিংস</h2>
-      <div style="margin-bottom: 10px;">
+      <h2 class="section-title">মেস ও মিলের রেট সেটিংস</h2>
+      <div style="margin-bottom: 8px;">
         <label class="field-label" for="setMessName">মেসের নাম</label>
         <input type="text" id="setMessName" />
       </div>
-      <div class="row" style="margin-bottom: 10px;">
+      <div class="row" style="margin-bottom: 8px;">
         <div class="grow">
-          <label class="field-label" for="setChargeMode">হিসাবের ধরন</label>
-          <select id="setChargeMode">
-            <option value="daily_fixed">দিনে ফিক্সড টাকা (ডিফল্ট)</option>
-            <option value="per_meal">প্রতি মিল অনুযায়ী</option>
-          </select>
+          <label class="field-label" for="setFullRate">পূর্ণ মিল (দুপুর+রাত ৳)</label>
+          <input type="number" id="setFullRate" min="0" step="1" />
         </div>
         <div class="grow">
-          <label class="field-label" for="setDailyRate">দৈনিক / মিল রেট (টাকা)</label>
-          <input type="number" id="setDailyRate" min="0" step="1" />
+          <label class="field-label" for="setHalfRate">হাফ মিল (১ বেলা ৳)</label>
+          <input type="number" id="setHalfRate" min="0" step="1" />
+        </div>
+      </div>
+      <div class="row" style="margin-bottom: 10px;">
+        <div class="grow">
+          <label class="field-label" for="setGuestRate">গেষ্ট প্রতি মিল (৳)</label>
+          <input type="number" id="setGuestRate" min="0" step="1" />
+        </div>
+        <div class="grow">
+          <label class="field-label" for="setRicePerMeal">প্রতি মিলে ডিফল্ট চাল (পট)</label>
+          <input type="number" id="setRicePerMeal" min="0" step="0.5" />
         </div>
       </div>
       <button type="button" class="btn-primary btn-block" id="btnSaveSettings">সেটিংস সেভ করুন</button>
@@ -596,8 +830,12 @@
 
     <div class="card">
       <div class="row-between" style="margin-bottom: 8px;">
-        <h2 class="section-title" style="margin: 0;">২৫ জন বর্ডারের নাম ও ফোন</h2>
-        <button type="button" class="btn-soft" id="btnSaveBoarders">নাম সেভ করুন</button>
+        <h2 class="section-title" style="margin: 0;" id="boarderManageTitle">বর্ডার তালিকা (যোগ / বাতিল)</h2>
+        <button type="button" class="btn-soft" id="btnSaveBoarders">নাম সেভ</button>
+      </div>
+      <div class="row" style="margin-bottom: 10px;">
+        <input type="text" id="newBoarderName" class="grow" placeholder="নতুন বর্ডারের নাম লিখুন" />
+        <button type="button" class="btn-primary" id="btnAddBoarder">+ যোগ</button>
       </div>
       <div id="boarderEditList"></div>
     </div>
@@ -606,12 +844,12 @@
       <h2 class="section-title">ব্যাকআপ ও রিসেট</h2>
       <div class="row">
         <button type="button" class="btn-outline grow" id="btnBackupJson">JSON ব্যাকআপ</button>
-        <label class="btn-outline grow" style="text-align: center; cursor: pointer; display: inline-block; padding: 9px 12px; border-radius: 10px; font-weight: 600; font-size: 14px;">
+        <label class="btn-outline grow" style="text-align: center; cursor: pointer; display: inline-block; padding: 8px 11px; border-radius: 10px; font-weight: 600; font-size: 13px;">
           JSON রিস্টোর
           <input type="file" id="inputRestoreJson" accept=".json" style="display: none;" />
         </label>
       </div>
-      <div style="margin-top: 10px;">
+      <div style="margin-top: 8px;">
         <button type="button" class="btn-danger btn-block" id="btnResetAll">সব ডাটা মুছে রিসেট করুন</button>
       </div>
     </div>
@@ -635,32 +873,33 @@
 
 <div id="toast" class="toast"></div>
 
-<div id="editBoarderModal" class="modal-backdrop">
-  <div class="modal-box">
-    <h3 class="modal-title" id="editModalTitle">বর্ডারের নাম পরিবর্তন</h3>
-    <div style="margin-bottom: 10px;">
-      <label class="field-label" for="editBoarderNameInput">নাম</label>
-      <input type="text" id="editBoarderNameInput" placeholder="বর্ডারের নাম লিখুন" />
-    </div>
-    <div style="margin-bottom: 14px;">
-      <label class="field-label" for="editBoarderPhoneInput">ফোন নম্বর (ঐচ্ছিক)</label>
-      <input type="text" id="editBoarderPhoneInput" placeholder="01XXXXXXXXX" />
-    </div>
-    <div class="row">
-      <button type="button" class="btn-outline grow" id="editModalCancel">বাতিল</button>
-      <button type="button" class="btn-primary grow" id="editModalSave">আপডেট করুন</button>
-    </div>
-  </div>
-</div>
-
 <div id="confirmModal" class="modal-backdrop">
   <div class="modal-box">
     <h3 class="modal-title" id="modalTitle">নিশ্চিত করুন</h3>
     <p class="modal-text" id="modalText"></p>
     <div class="row">
-      <button type="button" class="btn-outline grow" id="modalCancel">বাতিল</button>
-      <button type="button" class="btn-danger grow" id="modalOk">হ্যাঁ, করুন</button>
+      <button type="button" class="btn-outline grow" id="modalCancel">না</button>
+      <button type="button" class="btn-primary grow" id="modalOk">হ্যাঁ</button>
     </div>
+  </div>
+</div>
+
+<div id="editBoarderModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 class="modal-title" id="editModalTitle">বর্ডার এডিট করুন</h3>
+    <div style="margin-bottom: 8px;">
+      <label class="field-label" for="editBoarderNameInput">নাম</label>
+      <input type="text" id="editBoarderNameInput" placeholder="বর্ডারের নাম" />
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label class="field-label" for="editBoarderPhoneInput">ফোন নম্বর (ঐচ্ছিক)</label>
+      <input type="text" id="editBoarderPhoneInput" placeholder="01XXXXXXXXX" />
+    </div>
+    <div class="row" style="margin-bottom: 8px;">
+      <button type="button" class="btn-outline grow" id="editModalCancel">বাতিল</button>
+      <button type="button" class="btn-primary grow" id="editModalSave">আপডেট</button>
+    </div>
+    <button type="button" class="btn-danger btn-block" id="editModalDelete">এই বর্ডার বাতিল করুন</button>
   </div>
 </div>
 
@@ -668,56 +907,78 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "bd_mess_meal_manager_v1";
+  const STORAGE_KEY = "bd_mess_meal_manager_v2";
+  const LEGACY_KEY = "bd_mess_meal_manager_v1";
 
   function todayStr() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
   function currentMonthStr() {
     return todayStr().slice(0, 7);
   }
 
+  function nowTimeLabel() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
   function defaultState() {
     const boarders = [];
     for (let i = 1; i <= 25; i++) {
-      boarders.push({
-        id: i,
-        name: `বর্ডার ${String(i).padStart(2, "0")}`,
-        phone: ""
-      });
+      boarders.push({ id: i, name: `বর্ডার ${String(i).padStart(2, "0")}`, phone: "" });
     }
     return {
       settings: {
         messName: "আমাদের মেস",
-        chargeMode: "daily_fixed", // daily_fixed | per_meal
-        rate: 30,
-        webhookUrl: "",
-        autoSync: false
+        fullRate: 30,     // দুপুর + রাত (সকাল ফ্রি)
+        halfRate: 20,     // শুধু দুপুর বা শুধু রাত
+        guestRate: 20,    // প্রতি গেষ্ট মিল
+        ricePerMeal: 1,   // প্রতি মিলে ডিফল্ট চাল পট
+        webhookUrl: ""
       },
       boarders,
-      meals: {}, // { "YYYY-MM-DD": { "1": { morning, noon, night, guest, charge } } }
-      deposits: [] // [{ id, date, boarderId, amount, note }]
+      nextBoarderId: 26,
+      meals: {},    // { "YYYY-MM-DD": { "1": { morning, noon, night, guest, rice, charge } } }
+      drafts: {},       // unsaved working cache per date
+      deposits: [],     // [{ id, date, boarderId, amount, note }]
+      riceDeposits: []  // [{ id, date, boarderId, pots, note }]
     };
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
       if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.boarders) || parsed.boarders.length === 0) {
-        return defaultState();
+      const p = JSON.parse(raw);
+      const def = defaultState();
+      const merged = {
+        settings: Object.assign({}, def.settings, p.settings || {}),
+        boarders: Array.isArray(p.boarders) && p.boarders.length > 0 ? p.boarders : def.boarders,
+        nextBoarderId: p.nextBoarderId || (Math.max(0, ...(p.boarders || []).map((b) => b.id || 0)) + 1),
+        meals: p.meals || {},
+        drafts: p.drafts || {},
+        deposits: Array.isArray(p.deposits) ? p.deposits : [],
+        riceDeposits: Array.isArray(p.riceDeposits) ? p.riceDeposits : []
+      };
+      // Re-calculate existing meal charges under the new 0/20/30 rules if migrated from v1
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        Object.keys(merged.meals).forEach((dStr) => {
+          Object.keys(merged.meals[dStr]).forEach((bid) => {
+            const e = merged.meals[dStr][bid];
+            e.morning = Number(e.morning) || 0;
+            e.noon = Number(e.noon) || 0;
+            e.night = Number(e.night) || 0;
+            e.guest = Number(e.guest) || 0;
+            if (e.rice == null) {
+              e.rice = (e.morning + e.noon + e.night + e.guest) * merged.settings.ricePerMeal;
+            }
+            e.charge = calcChargeWithSettings(e, merged.settings);
+          });
+        });
       }
-      if (!parsed.settings) parsed.settings = defaultState().settings;
-      if (!parsed.meals) parsed.meals = {};
-      if (!Array.isArray(parsed.deposits)) parsed.deposits = [];
-      return parsed;
-    } catch (e) {
+      return merged;
+    } catch (err) {
       return defaultState();
     }
   }
@@ -725,9 +986,40 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
+    } catch (err) {
       // Storage blocked or full
     }
+  }
+
+  // Exact Bangladeshi mess pricing logic
+  function calcChargeWithSettings(m, cfg) {
+    const noon = Number(m.noon) || 0;
+    const night = Number(m.night) || 0;
+    const guest = Number(m.guest) || 0;
+    const fullRate = Number(cfg.fullRate) || 30;
+    const halfRate = Number(cfg.halfRate) || 20;
+    const guestRate = Number(cfg.guestRate) || 20;
+
+    let base = 0;
+    if (noon > 0 && night > 0) {
+      base = fullRate; // সকাল+দুপুর+রাত = ৩০৳, অথবা দুপুর+রাত = ৩০৳
+    } else if (noon > 0 || night > 0) {
+      base = halfRate; // সকাল+দুপুর / শুধু দুপুর / শুধু রাত / সকাল+রাত = ২০৳
+    } else {
+      base = 0; // শুধু সকাল = ০৳ (শুধু চাল পট) এবং সব ০ = ০৳
+    }
+    return Math.round((base + guest * guestRate) * 100) / 100;
+  }
+
+  function calcCharge(m) {
+    return calcChargeWithSettings(m, state.settings);
+  }
+
+  function autoRice(m) {
+    const rpm = Number(state.settings.ricePerMeal);
+    const mult = Number.isFinite(rpm) && rpm >= 0 ? rpm : 1;
+    const tot = (Number(m.morning) || 0) + (Number(m.noon) || 0) + (Number(m.night) || 0) + (Number(m.guest) || 0);
+    return Math.round(tot * mult * 10) / 10;
   }
 
   let state = loadState();
@@ -737,25 +1029,22 @@
   let editingBoarderId = null;
   let dailyFilter = "all";
   let dailySearchQuery = "";
-  let lastSavedTime = "";
-  let autoSyncTimer = null;
-
-  function nowTimeLabel() {
-    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  }
 
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => el.classList.remove("show"), 2400);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
   }
 
-  function openConfirm(title, text, onOk) {
+  function openConfirm(title, text, onYes, yesLabel, isDanger) {
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalText").textContent = text;
-    confirmCallback = onOk;
+    const okBtn = document.getElementById("modalOk");
+    okBtn.textContent = yesLabel || "হ্যাঁ";
+    okBtn.className = (isDanger ? "btn-danger" : "btn-primary") + " grow";
+    confirmCallback = onYes;
     document.getElementById("confirmModal").classList.add("open");
   }
 
@@ -764,84 +1053,103 @@
     confirmCallback = null;
   }
 
-  function calcCharge(m) {
-    const rate = Number(state.settings.rate) || 0;
-    if (state.settings.chargeMode === "per_meal") {
-      return Math.round((m.morning + m.noon + m.night + m.guest) * rate * 100) / 100;
-    }
-    return Math.round(rate * 100) / 100;
-  }
-
   function loadWorkingDay(dateStr) {
     activeDate = dateStr;
     const saved = state.meals[dateStr] || {};
+    const draft = state.drafts[dateStr] || {};
     workingDay = {};
     state.boarders.forEach((b) => {
-      const existing = saved[b.id];
-      if (existing) {
+      const src = draft[b.id] || saved[b.id];
+      if (src) {
         workingDay[b.id] = {
-          morning: Number(existing.morning) || 0,
-          noon: Number(existing.noon) || 0,
-          night: Number(existing.night) || 0,
-          guest: Number(existing.guest) || 0
+          morning: Number(src.morning) || 0,
+          noon: Number(src.noon) || 0,
+          night: Number(src.night) || 0,
+          guest: Number(src.guest) || 0,
+          rice: src.rice != null ? Number(src.rice) : autoRice(src)
         };
       } else {
-        workingDay[b.id] = { morning: 1, noon: 1, night: 1, guest: 0 };
+        workingDay[b.id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
       }
     });
   }
 
+  function saveDraftCache() {
+    state.drafts[activeDate] = JSON.parse(JSON.stringify(workingDay));
+    saveState();
+  }
+
   function updateHeader() {
     document.getElementById("headerMessName").textContent = state.settings.messName || "আমাদের মেস";
-    document.getElementById("headerDateSub").textContent = `আজকের তারিখ: ${todayStr()} • ২৫ জন বর্ডার`;
-    const rateText = state.settings.chargeMode === "per_meal"
-      ? `মিল ${state.settings.rate}৳`
-      : `দিনে ${state.settings.rate}৳`;
-    document.getElementById("headerRateBadge").textContent = rateText;
+    document.getElementById("headerDateSub").textContent = `আজ: ${todayStr()} • ${state.boarders.length} জন বর্ডার`;
+    document.getElementById("headerRateBadge").textContent = `পূর্ণ ${state.settings.fullRate}৳ • হাফ ${state.settings.halfRate}৳`;
+    document.getElementById("ruleStripText").innerHTML =
+      `হিসাব নিয়ম: <strong>সকাল</strong> ফ্রি (শুধু চাল পট) • <strong>দুপুর+রাত</strong> = ${state.settings.fullRate}৳ • <strong>শুধু দুপুর</strong> বা <strong>শুধু রাত</strong> = ${state.settings.halfRate}৳ • <strong>গেষ্ট</strong> = ${state.settings.guestRate}৳/মিল • সব ০ হলে <strong>০৳</strong>`;
+    document.getElementById("pillAll").textContent = `সবাই (${state.boarders.length})`;
+    document.getElementById("summaryTableHeading").textContent = `${state.boarders.length} জন বর্ডারের মাসিক হিসাব`;
+    document.getElementById("boarderManageTitle").textContent = `বর্ডার তালিকা (${state.boarders.length} জন)`;
   }
 
   function renderRoutineBanner() {
     const banner = document.getElementById("routineBanner");
     const hasSaved = !!state.meals[activeDate];
-    const pillText = lastSavedTime ? `● সেভ হয়েছে ${lastSavedTime}` : (hasSaved ? "● অটো-সেভ চালু" : "● পরিবর্তন করলেই সেভ হবে");
-    if (hasSaved) {
+    const hasUnsavedDraft = !!state.drafts[activeDate];
+    if (hasUnsavedDraft) {
+      banner.className = "banner warn";
+      banner.innerHTML = `<span>⚠️ ${activeDate}: পরিবর্তন করা হয়েছে (সেভ বাকি)</span><span class="save-pill">খসড়া ক্যাশে আছে</span>`;
+    } else if (hasSaved) {
       banner.className = "banner ok";
-      banner.innerHTML = `<span>✅ ${activeDate} হিসাব রিয়েল-টাইমে সেভ আছে</span><span class="save-pill">${pillText}</span>`;
+      banner.innerHTML = `<span>✅ ${activeDate} তারিখের হিসাব সেভ আছে</span><span class="save-pill">সুরক্ষিত</span>`;
     } else {
       banner.className = "banner warn";
-      banner.innerHTML = `<span>⏰ ${activeDate} এখনো এন্ট্রি হয়নি</span><span class="save-pill syncing">${pillText}</span>`;
+      banner.innerHTML = `<span>⏰ ${activeDate} তারিখের হিসাব এখনো এন্ট্রি হয়নি</span><span class="save-pill">রুটিন</span>`;
     }
   }
 
-  function updateDailyQuickTotals() {
-    let totalMeals = 0;
-    let totalCharge = 0;
+  function computeDayTotals(dayObj) {
+    let meals = 0, rice = 0, charge = 0, present = 0;
     state.boarders.forEach((b) => {
-      const m = workingDay[b.id] || { morning: 0, noon: 0, night: 0, guest: 0 };
-      totalMeals += m.morning + m.noon + m.night + m.guest;
-      totalCharge += calcCharge(m);
+      const m = dayObj[b.id] || { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+      const tot = m.morning + m.noon + m.night + m.guest;
+      meals += tot;
+      rice += Number(m.rice) || 0;
+      charge += calcCharge(m);
+      if (tot > 0) present += 1;
     });
-    document.getElementById("dailyQuickTotals").textContent = `${totalMeals} মিল | ${totalCharge}৳`;
+    return {
+      meals,
+      rice: Math.round(rice * 10) / 10,
+      charge: Math.round(charge * 100) / 100,
+      present
+    };
+  }
+
+  function updateDailyQuickTotals() {
+    const t = computeDayTotals(workingDay);
+    document.getElementById("dailyQuickTotals").textContent = `${t.meals} মিল | ${t.rice} পট | ${t.charge}৳`;
+    document.getElementById("btnSaveDaily").textContent = `${activeDate} তারিখের হিসাব সেভ করুন (${t.charge}৳)`;
   }
 
   function renderDailyList() {
     renderRoutineBanner();
     const wrap = document.getElementById("boarderDailyList");
     const mealsMeta = [
-      { key: "morning", label: "সকাল" },
-      { key: "noon", label: "দুপুর" },
-      { key: "night", label: "রাত" },
-      { key: "guest", label: "গেষ্ট" }
+      { key: "morning", label: "সকাল(ফ্রি)", cls: "free-box" },
+      { key: "noon", label: "দুপুর", cls: "" },
+      { key: "night", label: "রাত", cls: "" },
+      { key: "guest", label: "গেষ্ট", cls: "" }
     ];
     const q = dailySearchQuery.trim().toLowerCase();
     const filtered = state.boarders.filter((b) => {
       const m = workingDay[b.id];
       const total = m.morning + m.noon + m.night + m.guest;
+      if (dailyFilter === "active" && total === 0) return false;
       if (dailyFilter === "guest" && !(m.guest > 0)) return false;
       if (dailyFilter === "off" && total !== 0) return false;
       if (q && !b.name.toLowerCase().includes(q) && !String(b.id).includes(q)) return false;
       return true;
     });
+
     if (filtered.length === 0) {
       wrap.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">এই ফিল্টারে কোনো বর্ডার পাওয়া যায়নি।</div>`;
     } else {
@@ -849,9 +1157,9 @@
         const m = workingDay[b.id];
         const total = m.morning + m.noon + m.night + m.guest;
         const charge = calcCharge(m);
-        const offClass = total === 0 ? " meal-off" : "";
+        const offClass = total === 0 && m.rice === 0 ? " meal-off" : "";
         const boxes = mealsMeta.map((mt) => `
-          <div class="meal-box">
+          <div class="meal-box ${mt.cls}">
             <div class="meal-label">${mt.label}</div>
             <div class="stepper">
               <button type="button" class="step-btn" data-bid="${b.id}" data-meal="${mt.key}" data-delta="-1">−</button>
@@ -865,12 +1173,21 @@
             <div class="boarder-head">
               <div class="boarder-name">
                 <span class="boarder-id">${String(b.id).padStart(2, "0")}</span>
-                <span data-edit-bid="${b.id}" style="cursor:pointer;">${escapeHtml(b.name)}</span>
+                <span class="boarder-name-text" data-edit-bid="${b.id}">${escapeHtml(b.name)}</span>
                 <button type="button" class="edit-name-btn" data-edit-bid="${b.id}" title="নাম পরিবর্তন">✏️</button>
               </div>
               <div class="boarder-meta">${total} মিল • ${charge}৳</div>
             </div>
             <div class="meal-grid">${boxes}</div>
+            ${m.guest > 0 ? `<div class="guest-note">গেষ্ট (${m.guest}): ${escapeHtml(b.name)}-এর হিসাব থেকে +${m.guest * (Number(state.settings.guestRate) || 0)}৳ এবং +${Math.round(m.guest * (Number(state.settings.ricePerMeal) || 1) * 10) / 10} পট চাল কাটা হচ্ছে</div>` : ""}
+            <div class="rice-row">
+              <span class="rice-badge">🍚 চাল (পট)</span>
+              <div class="rice-stepper">
+                <button type="button" class="step-btn" data-bid="${b.id}" data-rice-delta="-0.5">−</button>
+                <span class="step-val">${m.rice}</span>
+                <button type="button" class="step-btn" data-bid="${b.id}" data-rice-delta="0.5">+</button>
+              </div>
+            </div>
           </div>
         `;
       }).join("");
@@ -878,73 +1195,42 @@
     updateDailyQuickTotals();
   }
 
-  function commitDaily(silent) {
-    const out = {};
-    state.boarders.forEach((b) => {
-      const m = workingDay[b.id] || { morning: 0, noon: 0, night: 0, guest: 0 };
-      out[b.id] = {
-        morning: m.morning,
-        noon: m.noon,
-        night: m.night,
-        guest: m.guest,
-        charge: calcCharge(m)
-      };
-    });
-    state.meals[activeDate] = out;
-    lastSavedTime = nowTimeLabel();
-    saveState();
-    renderRoutineBanner();
-    if (!silent) {
-      showToast(`${activeDate} তারিখের হিসাব সেভ হয়েছে!`);
-    }
-    if (state.settings.autoSync && state.settings.webhookUrl) {
-      scheduleAutoSync();
-    }
-  }
-
-  function scheduleAutoSync() {
-    clearTimeout(autoSyncTimer);
-    autoSyncTimer = setTimeout(() => {
-      syncToGoogleSheet(document.getElementById("exportMonth").value || currentMonthStr(), true);
-    }, 1500);
-  }
-
-  async function syncToGoogleSheet(monthPrefix, silent) {
-    const url = (state.settings.webhookUrl || "").trim();
-    const statusEl = document.getElementById("syncStatusText");
-    if (!url || !url.startsWith("https://")) {
-      if (!silent) showToast("সঠিক https:// Web App URL দিন");
-      if (statusEl) statusEl.textContent = "সিঙ্কের জন্য বৈধ https:// Web App URL প্রয়োজন।";
-      return;
-    }
-    if (statusEl) statusEl.textContent = "Google Sheets-এ পাঠানো হচ্ছে...";
-    const payload = {
-      month: monthPrefix,
-      messName: state.settings.messName,
-      exportedAt: new Date().toISOString(),
-      summary: getMonthSummary(monthPrefix)
-    };
-    try {
-      await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+  function commitDailyWithConfirm() {
+    const t = computeDayTotals(workingDay);
+    const msg =
+      `তারিখ: ${activeDate}\n` +
+      `উপস্থিত বর্ডার: ${t.present} / ${state.boarders.length} জন\n` +
+      `মোট মিল: ${t.meals}\n` +
+      `মোট চাল: ${t.rice} পট\n` +
+      `মোট বাজার: ${t.charge}৳\n\n` +
+      `আপনি কি এই হিসাবটি সেভ করতে চান?`;
+    openConfirm("হিসাব সেভ নিশ্চিত করুন", msg, () => {
+      const out = {};
+      state.boarders.forEach((b) => {
+        const m = workingDay[b.id] || { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+        out[b.id] = {
+          morning: m.morning,
+          noon: m.noon,
+          night: m.night,
+          guest: m.guest,
+          rice: Number(m.rice) || 0,
+          charge: calcCharge(m)
+        };
       });
-      const msg = `সর্বশেষ সিঙ্ক: ${nowTimeLabel()} (${monthPrefix})`;
-      if (statusEl) statusEl.textContent = msg;
-      if (!silent) showToast("Google Sheets-এ ডাটা পাঠানো হয়েছে!");
-    } catch (err) {
-      const msg = "লাইভ সিঙ্ক সম্পন্ন হয়নি—অনলাইন সংযোগ বা URL চেক করুন (CSV এক্সপোর্ট সবসময় কাজ করে)।";
-      if (statusEl) statusEl.textContent = msg;
-      if (!silent) showToast("সিঙ্ক করা যায়নি, CSV ব্যবহার করুন");
-    }
+      state.meals[activeDate] = out;
+      delete state.drafts[activeDate];
+      saveState();
+      renderRoutineBanner();
+      showToast(`✅ ${activeDate} তারিখের হিসাব সেভ হয়েছে (${t.charge}৳)`);
+    }, "হ্যাঁ, সেভ করুন", false);
   }
 
   function renderDepositOptions() {
-    const sel = document.getElementById("depBoarder");
-    sel.innerHTML = state.boarders.map((b) =>
+    const opts = state.boarders.map((b) =>
       `<option value="${b.id}">${String(b.id).padStart(2, "0")}. ${escapeHtml(b.name)}</option>`
     ).join("");
+    document.getElementById("depBoarder").innerHTML = opts;
+    document.getElementById("riceDepBoarder").innerHTML = opts;
   }
 
   function renderDepositsTable() {
@@ -952,20 +1238,102 @@
     const list = [...state.deposits].sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id);
     document.getElementById("depListCount").textContent = `${list.length} টি`;
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">এখনো কোনো জমা এন্ট্রি করা হয়নি</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">এখনো কোনো টাকা জমা এন্ট্রি হয়নি</td></tr>`;
+    } else {
+      const nameMap = {};
+      state.boarders.forEach((b) => { nameMap[b.id] = b.name; });
+      tbody.innerHTML = list.map((d) => {
+        const amt = Number(d.amount) || 0;
+        const cls = amt < 0 ? "neg" : "pos";
+        return `
+          <tr>
+            <td>${escapeHtml(d.date)}</td>
+            <td>${escapeHtml(nameMap[d.boarderId] || ("#" + d.boarderId))}</td>
+            <td>${escapeHtml(d.note || "-")}</td>
+            <td class="num ${cls}">${amt >= 0 ? "+" : ""}${amt.toFixed(0)}৳</td>
+            <td class="num"><button type="button" class="btn-danger" data-del-dep="${d.id}" style="padding:4px 8px;font-size:11px;">মুছুন</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+    renderRiceDepositsTable();
+    renderCombinedBalances();
+  }
+
+  function renderRiceDepositsTable() {
+    const tbody = document.getElementById("riceDepositTableBody");
+    const list = [...(state.riceDeposits || [])].sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id);
+    document.getElementById("riceDepListCount").textContent = `${list.length} টি`;
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">এখনো কোনো চাল জমা এন্ট্রি হয়নি</td></tr>`;
       return;
     }
     const nameMap = {};
     state.boarders.forEach((b) => { nameMap[b.id] = b.name; });
-    tbody.innerHTML = list.map((d) => `
-      <tr>
-        <td>${escapeHtml(d.date)}</td>
-        <td>${escapeHtml(nameMap[d.boarderId] || ("#" + d.boarderId))}</td>
-        <td>${escapeHtml(d.note || "-")}</td>
-        <td class="num"><strong>${Number(d.amount).toFixed(0)}৳</strong></td>
-        <td class="num"><button type="button" class="btn-danger" data-del-dep="${d.id}" style="padding:4px 8px;font-size:12px;">মুছুন</button></td>
-      </tr>
-    `).join("");
+    tbody.innerHTML = list.map((d) => {
+      const pots = Number(d.pots) || 0;
+      const cls = pots < 0 ? "neg" : "rice-txt";
+      return `
+        <tr>
+          <td>${escapeHtml(d.date)}</td>
+          <td>${escapeHtml(nameMap[d.boarderId] || ("#" + d.boarderId))}</td>
+          <td>${escapeHtml(d.note || "-")}</td>
+          <td class="num ${cls}">${pots >= 0 ? "+" : ""}${pots} পট</td>
+          <td class="num"><button type="button" class="btn-danger" data-del-ricedep="${d.id}" style="padding:4px 8px;font-size:11px;">মুছুন</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function getAllTimeSummary() {
+    const map = {};
+    state.boarders.forEach((b) => {
+      map[b.id] = { id: b.id, name: b.name, moneyDep: 0, moneyCost: 0, riceDep: 0, riceCost: 0 };
+    });
+    Object.keys(state.meals).forEach((dStr) => {
+      state.boarders.forEach((b) => {
+        const e = state.meals[dStr][b.id];
+        if (!e) return;
+        map[b.id].moneyCost += Number(e.charge) || 0;
+        map[b.id].riceCost += Number(e.rice) || 0;
+      });
+    });
+    (state.deposits || []).forEach((d) => {
+      if (map[d.boarderId]) map[d.boarderId].moneyDep += Number(d.amount) || 0;
+    });
+    (state.riceDeposits || []).forEach((d) => {
+      if (map[d.boarderId]) map[d.boarderId].riceDep += Number(d.pots) || 0;
+    });
+    return state.boarders.map((b) => {
+      const r = map[b.id];
+      r.moneyDep = Math.round(r.moneyDep * 100) / 100;
+      r.moneyCost = Math.round(r.moneyCost * 100) / 100;
+      r.moneyBal = Math.round((r.moneyDep - r.moneyCost) * 100) / 100;
+      r.riceDep = Math.round(r.riceDep * 10) / 10;
+      r.riceCost = Math.round(r.riceCost * 10) / 10;
+      r.riceBal = Math.round((r.riceDep - r.riceCost) * 10) / 10;
+      return r;
+    });
+  }
+
+  function renderCombinedBalances() {
+    const tbody = document.getElementById("combinedBalanceTableBody");
+    const rows = getAllTimeSummary();
+    tbody.innerHTML = rows.map((r) => {
+      const mCls = r.moneyBal >= 0 ? "pos" : "neg";
+      const rCls = r.riceBal >= 0 ? "pos" : "neg";
+      return `
+        <tr>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td class="num">${r.moneyDep}৳</td>
+          <td class="num">${r.moneyCost}৳</td>
+          <td class="num ${mCls}">${r.moneyBal >= 0 ? "+" : ""}${r.moneyBal}৳</td>
+          <td class="num">${r.riceDep}</td>
+          <td class="num">${r.riceCost}</td>
+          <td class="num ${rCls}">${r.riceBal >= 0 ? "+" : ""}${r.riceBal} পট</td>
+        </tr>
+      `;
+    }).join("");
   }
 
   function getMonthSummary(monthPrefix) {
@@ -974,7 +1342,7 @@
       map[b.id] = {
         id: b.id, name: b.name, days: 0,
         morning: 0, noon: 0, night: 0, guest: 0,
-        totalMeals: 0, totalCharge: 0, totalDeposit: 0, balance: 0
+        totalMeals: 0, totalRice: 0, totalRiceDeposit: 0, riceBalance: 0, totalCharge: 0, totalDeposit: 0, balance: 0
       };
     });
 
@@ -985,13 +1353,20 @@
         const entry = dayObj[b.id];
         if (!entry) return;
         const row = map[b.id];
-        row.days += 1;
-        row.morning += Number(entry.morning) || 0;
-        row.noon += Number(entry.noon) || 0;
-        row.night += Number(entry.night) || 0;
-        row.guest += Number(entry.guest) || 0;
-        row.totalMeals += (Number(entry.morning) || 0) + (Number(entry.noon) || 0) + (Number(entry.night) || 0) + (Number(entry.guest) || 0);
-        row.totalCharge += Number(entry.charge) || 0;
+        const m = Number(entry.morning) || 0;
+        const n = Number(entry.noon) || 0;
+        const ni = Number(entry.night) || 0;
+        const g = Number(entry.guest) || 0;
+        const r = Number(entry.rice) || 0;
+        const ch = Number(entry.charge) || 0;
+        if (m + n + ni + g > 0 || r > 0) row.days += 1;
+        row.morning += m;
+        row.noon += n;
+        row.night += ni;
+        row.guest += g;
+        row.totalMeals += m + n + ni + g;
+        row.totalRice += r;
+        row.totalCharge += ch;
       });
     });
 
@@ -1002,8 +1377,18 @@
       }
     });
 
+    (state.riceDeposits || []).forEach((rd) => {
+      if (!rd.date || !rd.date.startsWith(monthPrefix)) return;
+      if (map[rd.boarderId]) {
+        map[rd.boarderId].totalRiceDeposit += Number(rd.pots) || 0;
+      }
+    });
+
     return state.boarders.map((b) => {
       const r = map[b.id];
+      r.totalRice = Math.round(r.totalRice * 10) / 10;
+      r.totalRiceDeposit = Math.round(r.totalRiceDeposit * 10) / 10;
+      r.riceBalance = Math.round((r.totalRiceDeposit - r.totalRice) * 10) / 10;
       r.totalCharge = Math.round(r.totalCharge * 100) / 100;
       r.totalDeposit = Math.round(r.totalDeposit * 100) / 100;
       r.balance = Math.round((r.totalDeposit - r.totalCharge) * 100) / 100;
@@ -1011,52 +1396,135 @@
     });
   }
 
+  function updateManageDayInfo() {
+    const dStr = document.getElementById("manageDayDate").value || todayStr();
+    const info = document.getElementById("manageDayInfo");
+    if (state.meals[dStr]) {
+      const t = computeDayTotals(state.meals[dStr]);
+      info.textContent = `${dStr}: সেভ আছে — ${t.present} জন উপস্থিত, ${t.meals} মিল, ${t.rice} পট চাল, ${t.charge}৳ বাজার।`;
+    } else {
+      info.textContent = `${dStr}: এই তারিখে কোনো সেভ করা হিসাব নেই।`;
+    }
+  }
+
   function renderSummary() {
     const month = document.getElementById("summaryMonth").value || currentMonthStr();
     const rows = getMonthSummary(month);
-    let totMeals = 0, totCharge = 0, totDeposit = 0;
+    let totMeals = 0, totRice = 0, totRiceDep = 0, totCharge = 0, totDeposit = 0;
     const tbody = document.getElementById("summaryTableBody");
     tbody.innerHTML = rows.map((r) => {
       totMeals += r.totalMeals;
+      totRice += r.totalRice;
+      totRiceDep += r.totalRiceDeposit;
       totCharge += r.totalCharge;
       totDeposit += r.totalDeposit;
       const balCls = r.balance >= 0 ? "pos" : "neg";
       const balTxt = r.balance >= 0 ? `+${r.balance}` : `${r.balance}`;
+      const rBalCls = r.riceBalance >= 0 ? "pos" : "neg";
+      const rBalTxt = r.riceBalance >= 0 ? `+${r.riceBalance}` : `${r.riceBalance}`;
       return `
         <tr>
           <td><strong>${escapeHtml(r.name)}</strong></td>
           <td class="num">${r.days}</td>
           <td class="num">${r.morning}/${r.noon}/${r.night}/${r.guest}</td>
-          <td class="num">${r.totalMeals}</td>
+          <td class="num"><span class="rice-txt">${r.totalRice}</span> / <span class="${rBalCls}">${rBalTxt}</span></td>
           <td class="num">${r.totalCharge}৳</td>
           <td class="num">${r.totalDeposit}৳</td>
           <td class="num ${balCls}">${balTxt}৳</td>
         </tr>
       `;
     }).join("");
+    totRice = Math.round(totRice * 10) / 10;
+    totRiceDep = Math.round(totRiceDep * 10) / 10;
+    const totRiceBal = Math.round((totRiceDep - totRice) * 10) / 10;
+    totCharge = Math.round(totCharge * 100) / 100;
+    totDeposit = Math.round(totDeposit * 100) / 100;
     const totBal = Math.round((totDeposit - totCharge) * 100) / 100;
     document.getElementById("kpiTotalMeals").textContent = totMeals;
+    const rEl = document.getElementById("kpiTotalRice");
+    rEl.textContent = `${totRice} / ${totRiceBal >= 0 ? "+" : ""}${totRiceBal}`;
+    rEl.className = `kpi-val ${totRiceBal < 0 ? "neg" : "rice"}`;
     document.getElementById("kpiTotalCharge").textContent = `${totCharge}৳`;
     document.getElementById("kpiTotalDeposit").textContent = `${totDeposit}৳`;
     const balEl = document.getElementById("kpiTotalBalance");
     balEl.textContent = `${totBal >= 0 ? "+" : ""}${totBal}৳`;
     balEl.className = `kpi-val ${totBal >= 0 ? "pos" : "neg"}`;
+    updateManageDayInfo();
   }
 
   function renderSettings() {
     document.getElementById("setMessName").value = state.settings.messName || "";
-    document.getElementById("setChargeMode").value = state.settings.chargeMode || "daily_fixed";
-    document.getElementById("setDailyRate").value = state.settings.rate;
+    document.getElementById("setFullRate").value = state.settings.fullRate;
+    document.getElementById("setHalfRate").value = state.settings.halfRate;
+    document.getElementById("setGuestRate").value = state.settings.guestRate;
+    document.getElementById("setRicePerMeal").value = state.settings.ricePerMeal;
     document.getElementById("setWebhookUrl").value = state.settings.webhookUrl || "";
-    document.getElementById("setAutoSync").checked = !!state.settings.autoSync;
+
     const wrap = document.getElementById("boarderEditList");
     wrap.innerHTML = state.boarders.map((b) => `
       <div class="boarder-edit-row">
         <span class="boarder-id" style="margin:0;text-align:center;">${String(b.id).padStart(2, "0")}</span>
         <input type="text" data-bname="${b.id}" value="${escapeAttr(b.name)}" placeholder="নাম" />
         <input type="text" data-bphone="${b.id}" value="${escapeAttr(b.phone || "")}" placeholder="ফোন" />
+        <button type="button" class="icon-del-btn" data-del-boarder="${b.id}" title="বর্ডার বাতিল">🗑</button>
       </div>
     `).join("");
+  }
+
+  function buildHajiraMatrix(monthPrefix) {
+    const [yStr, mStr] = monthPrefix.split("-");
+    const year = Number(yStr);
+    const monthIdx = Number(mStr);
+    const daysInMonth = new Date(year, monthIdx, 0).getDate();
+
+    const header = ["আইডি", "বর্ডারের নাম"];
+    for (let d = 1; d <= daysInMonth; d++) {
+      header.push(String(d).padStart(2, "0"));
+    }
+    header.push("মোট সকাল", "মোট দুপুর", "মোট রাত", "মোট গেষ্ট", "মোট মিল", "চাল খরচ (পট)", "চাল জমা (পট)", "চাল ব্যালেন্স", "মোট বাজার (৳)", "মোট জমা (৳)", "টাকা ব্যালেন্স");
+
+    const rows = [header];
+    const summaryMap = {};
+    getMonthSummary(monthPrefix).forEach((s) => { summaryMap[s.id] = s; });
+
+    let grandM = 0, grandN = 0, grandNi = 0, grandG = 0, grandMeals = 0, grandRice = 0, grandRiceDep = 0, grandCharge = 0, grandDep = 0;
+
+    state.boarders.forEach((b) => {
+      const r = [b.id, b.name];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dKey = `${monthPrefix}-${String(d).padStart(2, "0")}`;
+        const e = state.meals[dKey] && state.meals[dKey][b.id];
+        if (!e || ((Number(e.morning) || 0) + (Number(e.noon) || 0) + (Number(e.night) || 0) + (Number(e.guest) || 0) === 0 && (Number(e.rice) || 0) === 0)) {
+          r.push("-");
+        } else {
+          r.push(`${e.morning}/${e.noon}/${e.night}/${e.guest} | ${e.rice || 0}প | ${e.charge}৳`);
+        }
+      }
+      const s = summaryMap[b.id];
+      r.push(s.morning, s.noon, s.night, s.guest, s.totalMeals, s.totalRice, s.totalRiceDeposit, s.riceBalance, s.totalCharge, s.totalDeposit, s.balance);
+      grandM += s.morning; grandN += s.noon; grandNi += s.night; grandG += s.guest;
+      grandMeals += s.totalMeals; grandRice += s.totalRice; grandRiceDep += s.totalRiceDeposit;
+      grandCharge += s.totalCharge; grandDep += s.totalDeposit;
+      rows.push(r);
+    });
+
+    const totalRow = ["", "সর্বমোট"];
+    for (let d = 1; d <= daysInMonth; d++) totalRow.push("");
+    totalRow.push(
+      grandM,
+      grandN,
+      grandNi,
+      grandG,
+      grandMeals,
+      Math.round(grandRice * 10) / 10,
+      Math.round(grandRiceDep * 10) / 10,
+      Math.round((grandRiceDep - grandRice) * 10) / 10,
+      Math.round(grandCharge * 100) / 100,
+      Math.round(grandDep * 100) / 100,
+      Math.round((grandDep - grandCharge) * 100) / 100
+    );
+    rows.push(totalRow);
+    return rows;
   }
 
   function csvEscape(v) {
@@ -1075,22 +1543,25 @@
     a.download = filename;
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 300);
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+  }
+
+  function exportHajiraCsv(monthPrefix) {
+    const matrix = buildHajiraMatrix(monthPrefix);
+    const text = matrix.map((row) => row.map(csvEscape).join(",")).join("\n");
+    downloadFile(`hajira_khata_${monthPrefix}.csv`, "\uFEFF" + text, "text/csv;charset=utf-8;");
+    showToast(`hajira_khata_${monthPrefix}.csv ডাউনলোড হয়েছে`);
   }
 
   function exportDailyCsv(monthPrefix) {
-    const lines = [["তারিখ", "আইডি", "বর্ডারের নাম", "সকাল", "দুপুর", "রাত", "গেষ্ট", "মোট মিল", "দৈনিক চার্জ (টাকা)"].map(csvEscape).join(",")];
-    const dates = Object.keys(state.meals).filter((d) => d.startsWith(monthPrefix)).sort();
-    dates.forEach((dStr) => {
+    const lines = [["তারিখ", "আইডি", "বর্ডারের নাম", "সকাল", "দুপুর", "রাত", "গেষ্ট", "মোট মিল", "চাল (পট)", "বাজার (৳)"].map(csvEscape).join(",")];
+    Object.keys(state.meals).filter((d) => d.startsWith(monthPrefix)).sort().forEach((dStr) => {
       const dayObj = state.meals[dStr];
       state.boarders.forEach((b) => {
         const e = dayObj[b.id];
         if (!e) return;
         const tot = (Number(e.morning) || 0) + (Number(e.noon) || 0) + (Number(e.night) || 0) + (Number(e.guest) || 0);
-        lines.push([dStr, b.id, b.name, e.morning, e.noon, e.night, e.guest, tot, e.charge].map(csvEscape).join(","));
+        lines.push([dStr, b.id, b.name, e.morning, e.noon, e.night, e.guest, tot, e.rice || 0, e.charge].map(csvEscape).join(","));
       });
     });
     downloadFile(`daily_meals_${monthPrefix}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8;");
@@ -1099,42 +1570,73 @@
 
   function exportSummaryCsv(monthPrefix) {
     const rows = getMonthSummary(monthPrefix);
-    const lines = [["আইডি", "বর্ডারের নাম", "মোট দিন", "সকাল", "দুপুর", "রাত", "গেষ্ট", "মোট মিল", "মোট চার্জ (টাকা)", "মোট জমা (টাকা)", "ব্যালেন্স (+পাওনা / -বাকি)"].map(csvEscape).join(",")];
+    const lines = [["আইডি", "বর্ডারের নাম", "মোট দিন", "সকাল", "দুপুর", "রাত", "গেষ্ট", "মোট মিল", "মোট চাল (পট)", "মোট বাজার (৳)", "মোট জমা (৳)", "ব্যালেন্স (+পাওনা / -বাকি)"].map(csvEscape).join(",")];
     rows.forEach((r) => {
-      lines.push([r.id, r.name, r.days, r.morning, r.noon, r.night, r.guest, r.totalMeals, r.totalCharge, r.totalDeposit, r.balance].map(csvEscape).join(","));
+      lines.push([r.id, r.name, r.days, r.morning, r.noon, r.night, r.guest, r.totalMeals, r.totalRice, r.totalCharge, r.totalDeposit, r.balance].map(csvEscape).join(","));
     });
     downloadFile(`monthly_summary_${monthPrefix}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8;");
     showToast(`monthly_summary_${monthPrefix}.csv ডাউনলোড হয়েছে`);
   }
 
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  async function syncToGoogleSheet(monthPrefix) {
+    const url = (state.settings.webhookUrl || "").trim();
+    const statusEl = document.getElementById("syncStatusText");
+    if (!url || !url.startsWith("https://")) {
+      showToast("সঠিক https:// Web App URL দিন");
+      statusEl.textContent = "সিঙ্কের জন্য বৈধ https:// Web App URL প্রয়োজন।";
+      return;
+    }
+    statusEl.textContent = "Google Sheets-এ আগের হিসাবসহ সিঙ্ক হচ্ছে...";
+    const dailyRows = [];
+    Object.keys(state.meals).filter((d) => d.startsWith(monthPrefix)).sort().forEach((dStr) => {
+      state.boarders.forEach((b) => {
+        const e = state.meals[dStr][b.id];
+        if (!e) return;
+        dailyRows.push({
+          date: dStr, id: b.id, name: b.name,
+          morning: e.morning, noon: e.noon, night: e.night, guest: e.guest,
+          rice: e.rice || 0, charge: e.charge
+        });
+      });
+    });
+    const payload = {
+      month: monthPrefix,
+      messName: state.settings.messName,
+      dailyRows,
+      hajiraMatrix: buildHajiraMatrix(monthPrefix)
+    };
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      statusEl.textContent = `✅ সর্বশেষ সিঙ্ক: ${nowTimeLabel()} (${monthPrefix}) — Daily_Log ও Hajira_${monthPrefix} আপডেট হয়েছে।`;
+      showToast("Google Sheets-এ সফলভাবে সিঙ্ক হয়েছে!");
+    } catch (err) {
+      statusEl.textContent = "সিঙ্ক করা যায়নি—ইন্টারনেট বা Apps Script URL চেক করুন।";
+      showToast("সিঙ্ক ব্যর্থ হয়েছে");
+    }
   }
 
-  function escapeAttr(str) {
-    return escapeHtml(str).replace(/'/g, "&#39;");
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
 
   function switchTab(tab) {
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     document.getElementById(`view-${tab}`).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.tab === tab);
-    });
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     if (tab === "summary") renderSummary();
     if (tab === "deposits") { renderDepositOptions(); renderDepositsTable(); }
     if (tab === "settings") renderSettings();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Event Listeners
-  document.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
+  // Events
+  document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
   document.getElementById("dailyDate").addEventListener("change", (e) => {
     loadWorkingDay(e.target.value || todayStr());
@@ -1154,14 +1656,26 @@
       document.getElementById("editBoarderModal").classList.add("open");
       return;
     }
+
+    const riceBtn = e.target.closest("[data-rice-delta]");
+    if (riceBtn) {
+      const bid = Number(riceBtn.dataset.bid);
+      const delta = Number(riceBtn.dataset.riceDelta);
+      workingDay[bid].rice = Math.max(0, Math.round(((Number(workingDay[bid].rice) || 0) + delta) * 10) / 10);
+      saveDraftCache();
+      renderDailyList();
+      return;
+    }
+
     const btn = e.target.closest(".step-btn");
     if (!btn) return;
     const bid = Number(btn.dataset.bid);
     const meal = btn.dataset.meal;
     const delta = Number(btn.dataset.delta);
-    const nextVal = Math.max(0, (workingDay[bid][meal] || 0) + delta);
-    workingDay[bid][meal] = nextVal;
-    commitDaily(true);
+    workingDay[bid][meal] = Math.max(0, (workingDay[bid][meal] || 0) + delta);
+    // Keep rice pot synchronized with meal count whenever meal toggles
+    workingDay[bid].rice = autoRice(workingDay[bid]);
+    saveDraftCache();
     renderDailyList();
   });
 
@@ -1175,18 +1689,38 @@
     const b = state.boarders.find((x) => x.id === editingBoarderId);
     const newName = document.getElementById("editBoarderNameInput").value.trim();
     const newPhone = document.getElementById("editBoarderPhoneInput").value.trim();
-    if (b && newName) {
+    if (!b || !newName) { showToast("বর্ডারের নাম লিখুন"); return; }
+    openConfirm("নাম পরিবর্তন নিশ্চিত করুন", `বর্ডারের নাম পরিবর্তন করে "${newName}" রাখবেন?`, () => {
       b.name = newName;
       b.phone = newPhone;
-      lastSavedTime = nowTimeLabel();
       saveState();
+      document.getElementById("editBoarderModal").classList.remove("open");
+      editingBoarderId = null;
       renderDailyList();
       renderDepositOptions();
       renderSummary();
-      showToast(`নাম পরিবর্তন হয়ে "${newName}" সেভ হয়েছে`);
-    }
-    document.getElementById("editBoarderModal").classList.remove("open");
-    editingBoarderId = null;
+      renderSettings();
+      showToast("বর্ডারের তথ্য আপডেট হয়েছে");
+    });
+  });
+
+  document.getElementById("editModalDelete").addEventListener("click", () => {
+    if (editingBoarderId == null) return;
+    const b = state.boarders.find((x) => x.id === editingBoarderId);
+    if (!b) return;
+    openConfirm("বর্ডার বাতিল করুন", `আপনি কি নিশ্চিতভাবে "${b.name}" কে তালিকা থেকে বাতিল করতে চান?`, () => {
+      state.boarders = state.boarders.filter((x) => x.id !== b.id);
+      saveState();
+      document.getElementById("editBoarderModal").classList.remove("open");
+      editingBoarderId = null;
+      updateHeader();
+      loadWorkingDay(activeDate);
+      renderDailyList();
+      renderDepositOptions();
+      renderSummary();
+      renderSettings();
+      showToast("বর্ডার বাতিল করা হয়েছে");
+    }, "হ্যাঁ, বাতিল করুন", true);
   });
 
   document.getElementById("dailySearch").addEventListener("input", (e) => {
@@ -1203,37 +1737,160 @@
   });
 
   document.getElementById("btnAllDefault").addEventListener("click", () => {
-    state.boarders.forEach((b) => {
-      workingDay[b.id] = { morning: 1, noon: 1, night: 1, guest: 0 };
+    openConfirm("ডিফল্ট মিল সেট", `সবাইকে (${state.boarders.length} জন) সকাল ১, দুপুর ১, রাত ১, গেষ্ট ০ দেবেন?`, () => {
+      state.boarders.forEach((b) => {
+        const m = { morning: 1, noon: 1, night: 1, guest: 0 };
+        m.rice = autoRice(m);
+        workingDay[b.id] = m;
+      });
+      saveDraftCache();
+      renderDailyList();
+      showToast("সবার জন্য ডিফল্ট সেট হয়েছে (সেভ করতে নিচের বাটনে চাপুন)");
     });
-    commitDaily(true);
-    renderDailyList();
-    showToast("সবার জন্য ডিফল্ট (1, 1, 1, 0) অটো-সেভ হয়েছে");
   });
 
   document.getElementById("btnAllZero").addEventListener("click", () => {
-    state.boarders.forEach((b) => {
-      workingDay[b.id] = { morning: 0, noon: 0, night: 0, guest: 0 };
+    openConfirm("সবাইকে ০ দিন", "সবার মিল ও চাল পট ০ করে দেবেন? (টাকা ০৳ হবে)", () => {
+      state.boarders.forEach((b) => {
+        workingDay[b.id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+      });
+      saveDraftCache();
+      renderDailyList();
+      showToast("সবার মিল ০ করা হয়েছে (০৳)");
     });
-    commitDaily(true);
-    renderDailyList();
-    showToast("সবার মিল ০ করে অটো-সেভ হয়েছে");
   });
 
-  document.getElementById("btnSaveDaily").addEventListener("click", () => commitDaily(false));
+  document.getElementById("btnSaveDaily").addEventListener("click", commitDailyWithConfirm);
+
+  document.getElementById("subTabMoney").addEventListener("click", () => {
+    document.getElementById("panelDepositMoney").style.display = "block";
+    document.getElementById("panelDepositRice").style.display = "none";
+    document.getElementById("subTabMoney").className = "sub-tab-btn active";
+    document.getElementById("subTabRice").className = "sub-tab-btn";
+  });
+
+  document.getElementById("subTabRice").addEventListener("click", () => {
+    document.getElementById("panelDepositMoney").style.display = "none";
+    document.getElementById("panelDepositRice").style.display = "block";
+    document.getElementById("subTabMoney").className = "sub-tab-btn";
+    document.getElementById("subTabRice").className = "sub-tab-btn rice-active";
+  });
+
+  document.getElementById("btnAddDeposit").addEventListener("click", () => {
+    const date = document.getElementById("depDate").value || todayStr();
+    const boarderId = Number(document.getElementById("depBoarder").value);
+    const amount = Number(document.getElementById("depAmount").value);
+    const note = document.getElementById("depNote").value.trim();
+    if (!Number.isFinite(amount) || amount === 0) { showToast("সঠিক টাকার পরিমাণ লিখুন (+ জমা বা - কর্তন)"); return; }
+    const b = state.boarders.find((x) => x.id === boarderId);
+    const label = amount > 0 ? `+${amount}৳ জমা` : `${amount}৳ নেগেটিভ/কর্তন`;
+    openConfirm(
+      "টাকা জমা নিশ্চিত করুন",
+      `তারিখ: ${date}\nবর্ডার: ${b ? b.name : boarderId}\nপরিমাণ: ${label}\nমাধ্যম: ${note || "-"}\n\nসেভ করবেন?`,
+      () => {
+        state.deposits.push({ id: Date.now(), date, boarderId, amount, note });
+        saveState();
+        document.getElementById("depAmount").value = "";
+        document.getElementById("depNote").value = "";
+        renderDepositsTable();
+        showToast(`${label} সেভ হয়েছে!`);
+      }
+    );
+  });
+
+  document.getElementById("btnAddRiceDeposit").addEventListener("click", () => {
+    const date = document.getElementById("riceDepDate").value || todayStr();
+    const boarderId = Number(document.getElementById("riceDepBoarder").value);
+    const pots = Number(document.getElementById("riceDepPot").value);
+    const note = document.getElementById("riceDepNote").value.trim();
+    if (!Number.isFinite(pots) || pots === 0) { showToast("সঠিক চালের পট লিখুন (+ জমা বা - কর্তন)"); return; }
+    const b = state.boarders.find((x) => x.id === boarderId);
+    const label = pots > 0 ? `+${pots} পট জমা` : `${pots} পট নেগেটিভ/কর্তন`;
+    openConfirm(
+      "চাল জমা নিশ্চিত করুন",
+      `তারিখ: ${date}\nবর্ডার: ${b ? b.name : boarderId}\nচাল: ${label}\nমন্তব্য: ${note || "-"}\n\nসেভ করবেন?`,
+      () => {
+        if (!Array.isArray(state.riceDeposits)) state.riceDeposits = [];
+        state.riceDeposits.push({ id: Date.now(), date, boarderId, pots, note });
+        saveState();
+        document.getElementById("riceDepPot").value = "";
+        document.getElementById("riceDepNote").value = "";
+        renderDepositsTable();
+        showToast(`${label} সেভ হয়েছে!`);
+      }
+    );
+  });
+
+  document.getElementById("riceDepositTableBody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-del-ricedep]");
+    if (!btn) return;
+    const id = Number(btn.dataset.delRicedep);
+    openConfirm("চাল জমা মুছে ফেলুন", "আপনি কি এই চাল জমা এন্ট্রিটি মুছে ফেলতে চান?", () => {
+      state.riceDeposits = (state.riceDeposits || []).filter((d) => d.id !== id);
+      saveState();
+      renderDepositsTable();
+      showToast("চাল জমা এন্ট্রি মুছে ফেলা হয়েছে");
+    }, "হ্যাঁ, মুছুন", true);
+  });
+
+  document.getElementById("depositTableBody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-del-dep]");
+    if (!btn) return;
+    const id = Number(btn.dataset.delDep);
+    openConfirm("জমা মুছে ফেলুন", "আপনি কি এই জমা এন্ট্রিটি মুছে ফেলতে চান?", () => {
+      state.deposits = state.deposits.filter((d) => d.id !== id);
+      saveState();
+      renderDepositsTable();
+      showToast("জমা এন্ট্রি মুছে ফেলা হয়েছে");
+    }, "হ্যাঁ, মুছুন", true);
+  });
+
+  document.getElementById("summaryMonth").addEventListener("change", renderSummary);
+  document.getElementById("manageDayDate").addEventListener("change", updateManageDayInfo);
+
+  document.getElementById("btnEditSelectedDay").addEventListener("click", () => {
+    const dStr = document.getElementById("manageDayDate").value || todayStr();
+    document.getElementById("dailyDate").value = dStr;
+    loadWorkingDay(dStr);
+    switchTab("daily");
+    renderDailyList();
+  });
+
+  document.getElementById("btnResetSelectedDay").addEventListener("click", () => {
+    const dStr = document.getElementById("manageDayDate").value || todayStr();
+    openConfirm(
+      "দিনের হিসাব রিসেট করুন",
+      `${dStr} তারিখের সব মিল, চাল ও বাজারের হিসাব মুছে ফেলবেন? পরে নতুন করে এন্ট্রি করতে পারবেন।`,
+      () => {
+        delete state.meals[dStr];
+        delete state.drafts[dStr];
+        saveState();
+        if (activeDate === dStr) { loadWorkingDay(dStr); renderDailyList(); }
+        renderSummary();
+        showToast(`${dStr} তারিখের হিসাব রিসেট হয়েছে`);
+      },
+      "হ্যাঁ, রিসেট দিন",
+      true
+    );
+  });
+
+  document.getElementById("btnQuickExportHajira").addEventListener("click", () => {
+    exportHajiraCsv(document.getElementById("summaryMonth").value || currentMonthStr());
+  });
+  document.getElementById("btnExportHajira").addEventListener("click", () => {
+    exportHajiraCsv(document.getElementById("exportMonth").value || currentMonthStr());
+  });
+  document.getElementById("btnExportDaily").addEventListener("click", () => {
+    exportDailyCsv(document.getElementById("exportMonth").value || currentMonthStr());
+  });
+  document.getElementById("btnExportSummary").addEventListener("click", () => {
+    exportSummaryCsv(document.getElementById("exportMonth").value || currentMonthStr());
+  });
 
   document.getElementById("btnSyncSheetNow").addEventListener("click", () => {
     state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
-    state.settings.autoSync = document.getElementById("setAutoSync").checked;
     saveState();
-    syncToGoogleSheet(document.getElementById("exportMonth").value || currentMonthStr(), false);
-  });
-
-  document.getElementById("setAutoSync").addEventListener("change", (e) => {
-    state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
-    state.settings.autoSync = e.target.checked;
-    saveState();
-    showToast(e.target.checked ? "অটো-সিঙ্ক চালু হয়েছে" : "অটো-সিঙ্ক বন্ধ হয়েছে");
+    syncToGoogleSheet(document.getElementById("exportMonth").value || currentMonthStr());
   });
 
   document.getElementById("btnToggleScript").addEventListener("click", () => {
@@ -1259,73 +1916,78 @@
     document.body.removeChild(ta);
   }
 
-  document.getElementById("btnAddDeposit").addEventListener("click", () => {
-    const date = document.getElementById("depDate").value || todayStr();
-    const boarderId = Number(document.getElementById("depBoarder").value);
-    const amount = Number(document.getElementById("depAmount").value);
-    const note = document.getElementById("depNote").value.trim();
-    if (!amount || amount <= 0) {
-      showToast("সঠিক টাকার পরিমাণ লিখুন");
-      return;
-    }
-    state.deposits.push({ id: Date.now(), date, boarderId, amount, note });
-    saveState();
-    document.getElementById("depAmount").value = "";
-    document.getElementById("depNote").value = "";
-    renderDepositsTable();
-    showToast(`${amount}৳ জমা এন্ট্রি হয়েছে!`);
-  });
-
-  document.getElementById("depositTableBody").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-del-dep]");
-    if (!btn) return;
-    const id = Number(btn.dataset.delDep);
-    openConfirm("জমা মুছে ফেলুন", "আপনি কি নিশ্চিতভাবে এই জমা এন্ট্রিটি মুছে ফেলতে চান?", () => {
-      state.deposits = state.deposits.filter((d) => d.id !== id);
+  document.getElementById("btnSaveSettings").addEventListener("click", () => {
+    const messName = document.getElementById("setMessName").value.trim() || "আমাদের মেস";
+    const fullRate = Number(document.getElementById("setFullRate").value);
+    const halfRate = Number(document.getElementById("setHalfRate").value);
+    const guestRate = Number(document.getElementById("setGuestRate").value);
+    const ricePerMeal = Number(document.getElementById("setRicePerMeal").value);
+    openConfirm("সেটিংস সেভ করবেন?", `মেস: ${messName}\nপূর্ণ মিল: ${fullRate}৳ | হাফ মিল: ${halfRate}৳ | গেষ্ট: ${guestRate}৳`, () => {
+      state.settings.messName = messName;
+      state.settings.fullRate = Number.isFinite(fullRate) && fullRate >= 0 ? fullRate : 30;
+      state.settings.halfRate = Number.isFinite(halfRate) && halfRate >= 0 ? halfRate : 20;
+      state.settings.guestRate = Number.isFinite(guestRate) && guestRate >= 0 ? guestRate : 20;
+      state.settings.ricePerMeal = Number.isFinite(ricePerMeal) && ricePerMeal >= 0 ? ricePerMeal : 1;
+      state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
       saveState();
-      renderDepositsTable();
-      showToast("জমা এন্ট্রি মুছে ফেলা হয়েছে");
+      updateHeader();
+      renderDailyList();
+      showToast("সেটিংস সেভ হয়েছে!");
     });
   });
 
-  document.getElementById("summaryMonth").addEventListener("change", renderSummary);
-  document.getElementById("btnQuickExportSummary").addEventListener("click", () => {
-    exportSummaryCsv(document.getElementById("summaryMonth").value || currentMonthStr());
+  document.getElementById("btnAddBoarder").addEventListener("click", () => {
+    const nameInput = document.getElementById("newBoarderName");
+    const name = nameInput.value.trim();
+    if (!name) { showToast("নতুন বর্ডারের নাম লিখুন"); return; }
+    openConfirm("নতুন বর্ডার যোগ করুন", `"${name}" কে বর্ডার তালিকায় যোগ করবেন?`, () => {
+      const id = state.nextBoarderId || (state.boarders.length + 1);
+      state.boarders.push({ id, name, phone: "" });
+      state.nextBoarderId = id + 1;
+      workingDay[id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+      saveState();
+      nameInput.value = "";
+      updateHeader();
+      renderSettings();
+      renderDailyList();
+      renderDepositOptions();
+      showToast(`"${name}" যোগ হয়েছে!`);
+    });
   });
 
-  document.getElementById("btnExportDaily").addEventListener("click", () => {
-    exportDailyCsv(document.getElementById("exportMonth").value || currentMonthStr());
-  });
-  document.getElementById("btnExportSummary").addEventListener("click", () => {
-    exportSummaryCsv(document.getElementById("exportMonth").value || currentMonthStr());
-  });
-
-  document.getElementById("btnSaveSettings").addEventListener("click", () => {
-    const messName = document.getElementById("setMessName").value.trim() || "আমাদের মেস";
-    const chargeMode = document.getElementById("setChargeMode").value;
-    const rate = Number(document.getElementById("setDailyRate").value);
-    state.settings.messName = messName;
-    state.settings.chargeMode = chargeMode;
-    state.settings.rate = Number.isFinite(rate) && rate >= 0 ? rate : 30;
-    state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
-    state.settings.autoSync = document.getElementById("setAutoSync").checked;
-    saveState();
-    updateHeader();
-    renderDailyList();
-    showToast("সেটিংস সেভ হয়েছে!");
+  document.getElementById("boarderEditList").addEventListener("click", (e) => {
+    const delBtn = e.target.closest("[data-del-boarder]");
+    if (!delBtn) return;
+    const bid = Number(delBtn.dataset.delBoarder);
+    const b = state.boarders.find((x) => x.id === bid);
+    if (!b) return;
+    openConfirm("বর্ডার বাতিল করুন", `"${b.name}" কে তালিকা থেকে বাতিল করবেন?`, () => {
+      state.boarders = state.boarders.filter((x) => x.id !== bid);
+      saveState();
+      updateHeader();
+      loadWorkingDay(activeDate);
+      renderSettings();
+      renderDailyList();
+      renderDepositOptions();
+      renderSummary();
+      showToast("বর্ডার বাতিল করা হয়েছে");
+    }, "হ্যাঁ, বাতিল", true);
   });
 
   document.getElementById("btnSaveBoarders").addEventListener("click", () => {
-    state.boarders.forEach((b) => {
-      const nameEl = document.querySelector(`[data-bname="${b.id}"]`);
-      const phoneEl = document.querySelector(`[data-bphone="${b.id}"]`);
-      if (nameEl && nameEl.value.trim()) b.name = nameEl.value.trim();
-      if (phoneEl) b.phone = phoneEl.value.trim();
+    openConfirm("সব নাম সেভ করবেন?", "বর্ডারদের পরিবর্তিত নাম ও ফোন নম্বর সেভ করবেন?", () => {
+      state.boarders.forEach((b) => {
+        const nameEl = document.querySelector(`[data-bname="${b.id}"]`);
+        const phoneEl = document.querySelector(`[data-bphone="${b.id}"]`);
+        if (nameEl && nameEl.value.trim()) b.name = nameEl.value.trim();
+        if (phoneEl) b.phone = phoneEl.value.trim();
+      });
+      saveState();
+      renderDailyList();
+      renderDepositOptions();
+      renderSummary();
+      showToast("বর্ডারদের নাম আপডেট হয়েছে!");
     });
-    saveState();
-    renderDailyList();
-    renderDepositOptions();
-    showToast("২৫ জন বর্ডারের নাম আপডেট হয়েছে!");
   });
 
   document.getElementById("btnBackupJson").addEventListener("click", () => {
@@ -1342,6 +2004,8 @@
         const parsed = JSON.parse(reader.result);
         if (parsed && Array.isArray(parsed.boarders) && parsed.meals) {
           state = parsed;
+          if (!state.drafts) state.drafts = {};
+          if (!Array.isArray(state.riceDeposits)) state.riceDeposits = [];
           saveState();
           updateHeader();
           loadWorkingDay(activeDate);
@@ -1349,7 +2013,7 @@
           renderDepositOptions();
           renderDepositsTable();
           renderSettings();
-          showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+          showToast("ব্যাকআপ রিস্টোর হয়েছে!");
         } else {
           showToast("সঠিক ব্যাকআপ ফাইল নয়");
         }
@@ -1362,7 +2026,7 @@
   });
 
   document.getElementById("btnResetAll").addEventListener("click", () => {
-    openConfirm("সব ডাটা রিসেট করুন", "সব মিল, জমা ও বর্ডার নাম মুছে ডিফল্ট অবস্থায় ফিরে যাবে। নিশ্চিত?", () => {
+    openConfirm("সব ডাটা রিসেট করুন", "সব মিল, চাল, জমা ও বর্ডার নাম মুছে ডিফল্ট অবস্থায় ফিরে যাবে। নিশ্চিত?", () => {
       state = defaultState();
       saveState();
       updateHeader();
@@ -1372,7 +2036,7 @@
       renderDepositsTable();
       renderSettings();
       showToast("সব ডাটা রিসেট হয়েছে");
-    });
+    }, "হ্যাঁ, রিসেট দিন", true);
   });
 
   document.getElementById("modalCancel").addEventListener("click", closeConfirm);
@@ -1385,6 +2049,8 @@
   // Init
   document.getElementById("dailyDate").value = activeDate;
   document.getElementById("depDate").value = activeDate;
+  document.getElementById("riceDepDate").value = activeDate;
+  document.getElementById("manageDayDate").value = activeDate;
   document.getElementById("summaryMonth").value = currentMonthStr();
   document.getElementById("exportMonth").value = currentMonthStr();
   updateHeader();
@@ -1396,3 +2062,4 @@
 </script>
 </body>
 </html>
+```
