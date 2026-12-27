@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn">
-<head>
+<head> 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#0f766e" />
@@ -466,9 +466,25 @@
     color: #9a3412;
     background: #ffedd5;
     border: 1px solid #fed7aa;
-    padding: 3px 7px;
-    border-radius: 7px;
+    padding: 4px 7px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
   }
+  .gtype-toggle { display: inline-flex; gap: 4px; }
+  .gtype-btn {
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: #fff;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+  }
+  .gtype-btn.active { background: #c2410c; color: #fff; border-color: #c2410c; }
   .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
   .sub-tab-btn {
     padding: 9px 10px;
@@ -820,15 +836,19 @@
           <input type="number" id="setHalfRate" min="0" step="1" />
         </div>
       </div>
-      <div class="row" style="margin-bottom: 10px;">
+      <div class="row" style="margin-bottom: 8px;">
         <div class="grow">
-          <label class="field-label" for="setGuestRate">গেষ্ট প্রতি মিল (৳)</label>
-          <input type="number" id="setGuestRate" min="0" step="1" />
+          <label class="field-label" for="setGuestFullRate">গেষ্ট পূর্ণ মিল (৳)</label>
+          <input type="number" id="setGuestFullRate" min="0" step="1" />
         </div>
         <div class="grow">
-          <label class="field-label" for="setRicePerMeal">প্রতি মিলে ডিফল্ট চাল (পট)</label>
-          <input type="number" id="setRicePerMeal" min="0" step="0.5" />
+          <label class="field-label" for="setGuestHalfRate">গেষ্ট হাফ মিল (৳)</label>
+          <input type="number" id="setGuestHalfRate" min="0" step="1" />
         </div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label class="field-label" for="setRicePerMeal">প্রতি মিলে ডিফল্ট চাল (পট)</label>
+        <input type="number" id="setRicePerMeal" min="0" step="0.5" />
       </div>
       <button type="button" class="btn-primary btn-block" id="btnSaveSettings">সেটিংস সেভ করুন</button>
     </div>
@@ -936,9 +956,10 @@
     return {
       settings: {
         messName: "আমাদের মেস",
-        fullRate: 30,     // দুপুর + রাত (সকাল ফ্রি)
-        halfRate: 20,     // শুধু দুপুর বা শুধু রাত
-        guestRate: 20,    // প্রতি গেষ্ট মিল
+        fullRate: 30,       // দুপুর + রাত (সকাল ফ্রি)
+        halfRate: 20,       // শুধু দুপুর বা শুধু রাত
+        guestFullRate: 30,  // গেষ্ট পূর্ণ মিল
+        guestHalfRate: 20,  // গেষ্ট হাফ মিল
         ricePerMeal: 1,   // প্রতি মিলে ডিফল্ট চাল পট
         webhookUrl: ""
       },
@@ -966,6 +987,8 @@
         deposits: Array.isArray(p.deposits) ? p.deposits : [],
         riceDeposits: Array.isArray(p.riceDeposits) ? p.riceDeposits : []
       };
+      if (p.settings && p.settings.guestFullRate == null) merged.settings.guestFullRate = 30;
+      if (p.settings && p.settings.guestHalfRate == null) merged.settings.guestHalfRate = p.settings.guestRate != null ? Number(p.settings.guestRate) : 20;
       // Re-calculate existing meal charges under the new 0/20/30 rules if migrated from v1
       if (!localStorage.getItem(STORAGE_KEY)) {
         Object.keys(merged.meals).forEach((dStr) => {
@@ -1003,7 +1026,8 @@
     const guest = Number(m.guest) || 0;
     const fullRate = Number(cfg.fullRate) || 30;
     const halfRate = Number(cfg.halfRate) || 20;
-    const guestRate = Number(cfg.guestRate) || 20;
+    const gType = m.guestType === "full" ? "full" : "half";
+    const guestRate = gType === "full" ? (Number(cfg.guestFullRate) || 30) : (Number(cfg.guestHalfRate) || 20);
 
     let base = 0;
     if (noon > 0 && night > 0) {
@@ -1071,10 +1095,11 @@
           noon: Number(src.noon) || 0,
           night: Number(src.night) || 0,
           guest: Number(src.guest) || 0,
+          guestType: src.guestType === "full" ? "full" : "half",
           rice: src.rice != null ? Number(src.rice) : autoRice(src)
         };
       } else {
-        workingDay[b.id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+        workingDay[b.id] = { morning: 0, noon: 0, night: 0, guest: 0, guestType: "half", rice: 0 };
       }
     });
   }
@@ -1089,7 +1114,7 @@
     document.getElementById("headerDateSub").textContent = `আজ: ${todayStr()} • ${state.boarders.length} জন বর্ডার`;
     document.getElementById("headerRateBadge").textContent = `পূর্ণ ${state.settings.fullRate}৳ • হাফ ${state.settings.halfRate}৳`;
     document.getElementById("ruleStripText").innerHTML =
-      `হিসাব নিয়ম: <strong>সকাল</strong> ফ্রি (শুধু চাল পট) • <strong>দুপুর+রাত</strong> = ${state.settings.fullRate}৳ • <strong>শুধু দুপুর</strong> বা <strong>শুধু রাত</strong> = ${state.settings.halfRate}৳ • <strong>গেষ্ট</strong> = ${state.settings.guestRate}৳/মিল • সব ০ হলে <strong>০৳</strong>`;
+      `হিসাব নিয়ম: <strong>সকাল</strong> ফ্রি (চাল পট) • <strong>পূর্ণ</strong> = ${state.settings.fullRate}৳ • <strong>হাফ</strong> = ${state.settings.halfRate}৳ • <strong>গেষ্ট</strong>: পূর্ণ ${state.settings.guestFullRate}৳ / হাফ ${state.settings.guestHalfRate}৳ • সব ০ = <strong>০৳</strong>`;
     document.getElementById("pillAll").textContent = `সবাই (${state.boarders.length})`;
     document.getElementById("summaryTableHeading").textContent = `${state.boarders.length} জন বর্ডারের মাসিক হিসাব`;
     document.getElementById("boarderManageTitle").textContent = `বর্ডার তালিকা (${state.boarders.length} জন)`;
@@ -1184,7 +1209,18 @@
               <div class="boarder-meta">${total} মিল • ${charge}৳</div>
             </div>
             <div class="meal-grid">${boxes}</div>
-            ${m.guest > 0 ? `<div class="guest-note">গেষ্ট (${m.guest}): ${escapeHtml(b.name)}-এর হিসাব থেকে +${m.guest * (Number(state.settings.guestRate) || 0)}৳ এবং +${Math.round(m.guest * (Number(state.settings.ricePerMeal) || 1) * 10) / 10} পট চাল কাটা হচ্ছে</div>` : ""}
+            ${m.guest > 0 ? (() => {
+              const gType = m.guestType === "full" ? "full" : "half";
+              const gRate = gType === "full" ? (Number(state.settings.guestFullRate) || 30) : (Number(state.settings.guestHalfRate) || 20);
+              const gRice = Math.round(m.guest * (Number(state.settings.ricePerMeal) || 1) * 10) / 10;
+              return `<div class="guest-note">
+                <span>গেষ্ট (${m.guest}): +${m.guest * gRate}৳, +${gRice} পট</span>
+                <span class="gtype-toggle">
+                  <button type="button" class="gtype-btn ${gType === "half" ? "active" : ""}" data-gtype-bid="${b.id}" data-gtype="half">হাফ ${state.settings.guestHalfRate}৳</button>
+                  <button type="button" class="gtype-btn ${gType === "full" ? "active" : ""}" data-gtype-bid="${b.id}" data-gtype="full">পূর্ণ ${state.settings.guestFullRate}৳</button>
+                </span>
+              </div>`;
+            })() : ""}
             <div class="rice-row">
               <span class="rice-badge">🍚 চাল (পট)</span>
               <div class="rice-stepper">
@@ -1218,6 +1254,7 @@
           noon: m.noon,
           night: m.night,
           guest: m.guest,
+          guestType: m.guestType === "full" ? "full" : "half",
           rice: Number(m.rice) || 0,
           charge: calcCharge(m)
         };
@@ -1461,7 +1498,8 @@
     document.getElementById("setMessName").value = state.settings.messName || "";
     document.getElementById("setFullRate").value = state.settings.fullRate;
     document.getElementById("setHalfRate").value = state.settings.halfRate;
-    document.getElementById("setGuestRate").value = state.settings.guestRate;
+    document.getElementById("setGuestFullRate").value = state.settings.guestFullRate;
+    document.getElementById("setGuestHalfRate").value = state.settings.guestHalfRate;
     document.getElementById("setRicePerMeal").value = state.settings.ricePerMeal;
     document.getElementById("setWebhookUrl").value = state.settings.webhookUrl || "";
 
@@ -1659,6 +1697,15 @@
       document.getElementById("editBoarderNameInput").value = b.name;
       document.getElementById("editBoarderPhoneInput").value = b.phone || "";
       document.getElementById("editBoarderModal").classList.add("open");
+      return;
+    }
+
+    const gtypeBtn = e.target.closest("[data-gtype-bid]");
+    if (gtypeBtn) {
+      const bid = Number(gtypeBtn.dataset.gtypeBid);
+      workingDay[bid].guestType = gtypeBtn.dataset.gtype === "full" ? "full" : "half";
+      saveDraftCache();
+      renderDailyList();
       return;
     }
 
@@ -1925,13 +1972,15 @@
     const messName = document.getElementById("setMessName").value.trim() || "আমাদের মেস";
     const fullRate = Number(document.getElementById("setFullRate").value);
     const halfRate = Number(document.getElementById("setHalfRate").value);
-    const guestRate = Number(document.getElementById("setGuestRate").value);
+    const guestFullRate = Number(document.getElementById("setGuestFullRate").value);
+    const guestHalfRate = Number(document.getElementById("setGuestHalfRate").value);
     const ricePerMeal = Number(document.getElementById("setRicePerMeal").value);
-    openConfirm("সেটিংস সেভ করবেন?", `মেস: ${messName}\nপূর্ণ মিল: ${fullRate}৳ | হাফ মিল: ${halfRate}৳ | গেষ্ট: ${guestRate}৳`, () => {
+    openConfirm("সেটিংস সেভ করবেন?", `মেস: ${messName}\nপূর্ণ: ${fullRate}৳ | হাফ: ${halfRate}৳\nগেষ্ট পূর্ণ: ${guestFullRate}৳ | গেষ্ট হাফ: ${guestHalfRate}৳`, () => {
       state.settings.messName = messName;
       state.settings.fullRate = Number.isFinite(fullRate) && fullRate >= 0 ? fullRate : 30;
       state.settings.halfRate = Number.isFinite(halfRate) && halfRate >= 0 ? halfRate : 20;
-      state.settings.guestRate = Number.isFinite(guestRate) && guestRate >= 0 ? guestRate : 20;
+      state.settings.guestFullRate = Number.isFinite(guestFullRate) && guestFullRate >= 0 ? guestFullRate : 30;
+      state.settings.guestHalfRate = Number.isFinite(guestHalfRate) && guestHalfRate >= 0 ? guestHalfRate : 20;
       state.settings.ricePerMeal = Number.isFinite(ricePerMeal) && ricePerMeal >= 0 ? ricePerMeal : 1;
       state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
       saveState();
@@ -2067,4 +2116,3 @@
 </script>
 </body>
 </html>
-```
