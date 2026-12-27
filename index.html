@@ -2637,3 +2637,159 @@ function doPost(e) {
   document.getElementById("btnSaveSettings").addEventListener("click", () => {
     const messName = document.getElementById("setMessName").value.trim() || "আমাদের মেস";
     const fullRate = Number(document.getElementById("setFullRate").value);
+    const halfRate = Number(document.getElementById("setHalfRate").value);
+    const guestFullRate = Number(document.getElementById("setGuestFullRate").value);
+    const guestHalfRate = Number(document.getElementById("setGuestHalfRate").value);
+    const ricePerMeal = Number(document.getElementById("setRicePerMeal").value);
+    openConfirm("সেটিংস সেভ করবেন?", `মেস: ${messName}\nপূর্ণ: ${fullRate}৳ | হাফ: ${halfRate}৳\nগেষ্ট পূর্ণ: ${guestFullRate}৳ | গেষ্ট হাফ: ${guestHalfRate}৳`, () => {
+      state.settings.messName = messName;
+      state.settings.fullRate = Number.isFinite(fullRate) && fullRate >= 0 ? fullRate : 30;
+      state.settings.halfRate = Number.isFinite(halfRate) && halfRate >= 0 ? halfRate : 20;
+      state.settings.guestFullRate = Number.isFinite(guestFullRate) && guestFullRate >= 0 ? guestFullRate : 30;
+      state.settings.guestHalfRate = Number.isFinite(guestHalfRate) && guestHalfRate >= 0 ? guestHalfRate : 20;
+      state.settings.ricePerMeal = Number.isFinite(ricePerMeal) && ricePerMeal >= 0 ? ricePerMeal : 1;
+      state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
+      state.settings.autoSync = document.getElementById("setAutoSync").checked;
+      saveState(true);
+      updateHeader();
+      renderDailyList();
+      updateCloudSyncBar();
+      showToast("সেটিংস সেভ হয়েছে!");
+      maybeAutoPush();
+    });
+  });
+
+  document.getElementById("btnAddBoarder").addEventListener("click", () => {
+    const nameInput = document.getElementById("newBoarderName");
+    const name = nameInput.value.trim();
+    if (!name) { showToast("নতুন বর্ডারের নাম লিখুন"); return; }
+    openConfirm("নতুন বর্ডার যোগ করুন", `"${name}" কে বর্ডার তালিকায় যোগ করবেন?`, () => {
+      const id = state.nextBoarderId || (state.boarders.length + 1);
+      state.boarders.push({ id, name, phone: "" });
+      state.nextBoarderId = id + 1;
+      workingDay[id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
+      saveState();
+      nameInput.value = "";
+      updateHeader();
+      renderSettings();
+      renderDailyList();
+      renderDepositOptions();
+      showToast(`"${name}" যোগ হয়েছে!`);
+    });
+  });
+
+  document.getElementById("boarderEditList").addEventListener("click", (e) => {
+    const delBtn = e.target.closest("[data-del-boarder]");
+    if (!delBtn) return;
+    const bid = Number(delBtn.dataset.delBoarder);
+    const b = state.boarders.find((x) => x.id === bid);
+    if (!b) return;
+    openConfirm("বর্ডার বাতিল করুন", `"${b.name}" কে তালিকা থেকে বাতিল করবেন?`, () => {
+      state.boarders = state.boarders.filter((x) => x.id !== bid);
+      saveState();
+      updateHeader();
+      loadWorkingDay(activeDate);
+      renderSettings();
+      renderDailyList();
+      renderDepositOptions();
+      renderSummary();
+      showToast("বর্ডার বাতিল করা হয়েছে");
+    }, "হ্যাঁ, বাতিল", true);
+  });
+
+  document.getElementById("btnSaveBoarders").addEventListener("click", () => {
+    openConfirm("সব নাম সেভ করবেন?", "বর্ডারদের পরিবর্তিত নাম ও ফোন নম্বর সেভ করবেন?", () => {
+      state.boarders.forEach((b) => {
+        const nameEl = document.querySelector(`[data-bname="${b.id}"]`);
+        const phoneEl = document.querySelector(`[data-bphone="${b.id}"]`);
+        if (nameEl && nameEl.value.trim()) b.name = nameEl.value.trim();
+        if (phoneEl) b.phone = phoneEl.value.trim();
+      });
+      saveState();
+      renderDailyList();
+      renderDepositOptions();
+      renderSummary();
+      showToast("বর্ডারদের নাম আপডেট হয়েছে!");
+    });
+  });
+
+  document.getElementById("btnBackupJson").addEventListener("click", () => {
+    downloadFile(`mess_backup_${todayStr()}.json`, JSON.stringify(state, null, 2), "application/json");
+    showToast("ব্যাকআপ JSON ডাউনলোড হয়েছে");
+  });
+
+  document.getElementById("inputRestoreJson").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (parsed && Array.isArray(parsed.boarders) && parsed.meals) {
+          state = parsed;
+          if (!state.drafts) state.drafts = {};
+          if (!Array.isArray(state.riceDeposits)) state.riceDeposits = [];
+          saveState();
+          updateHeader();
+          loadWorkingDay(activeDate);
+          renderDailyList();
+          renderDepositOptions();
+          renderDepositsTable();
+          renderSettings();
+          showToast("ব্যাকআপ রিস্টোর হয়েছে!");
+        } else {
+          showToast("সঠিক ব্যাকআপ ফাইল নয়");
+        }
+      } catch (err) {
+        showToast("ফাইল পড়তে সমস্যা হয়েছে");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    openConfirm("সব ডাটা রিসেট করুন", "সব মিল, চাল, জমা ও বর্ডার নাম মুছে ডিফল্ট অবস্থায় ফিরে যাবে। নিশ্চিত?", () => {
+      state = defaultState();
+      saveState();
+      updateHeader();
+      loadWorkingDay(todayStr());
+      renderDailyList();
+      renderDepositOptions();
+      renderDepositsTable();
+      renderSettings();
+      showToast("সব ডাটা রিসেট হয়েছে");
+    }, "হ্যাঁ, রিসেট দিন", true);
+  });
+
+  document.getElementById("modalCancel").addEventListener("click", closeConfirm);
+  document.getElementById("modalOk").addEventListener("click", () => {
+    const cb = confirmCallback;
+    closeConfirm();
+    if (cb) cb();
+  });
+
+  // Init
+  document.getElementById("dailyDate").value = activeDate;
+  document.getElementById("depDate").value = activeDate;
+  document.getElementById("riceDepDate").value = activeDate;
+  document.getElementById("manageDayDate").value = activeDate;
+  document.getElementById("summaryMonth").value = currentMonthStr();
+  document.getElementById("exportMonth").value = currentMonthStr();
+  updateHeader();
+  loadWorkingDay(activeDate);
+  renderDailyList();
+  renderDepositOptions();
+  renderDepositsTable();
+  updateCloudSyncBar();
+
+  if (!state.auth || !state.auth.loggedIn) {
+    showLoginOverlay();
+  } else if ((state.settings.webhookUrl || "").trim().startsWith("https://")) {
+    // Silent auto-pull on open when remote data is newer
+    pullFromGoogleSheet(true, true);
+  }
+})();
+</script>
+</body>
+</html>
