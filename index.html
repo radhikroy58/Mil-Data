@@ -1,6 +1,7 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
-<head> 
+<head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#0f766e" />
@@ -497,6 +498,132 @@
   }
   .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .sub-tab-btn.rice-active { background: var(--rice); color: #fff; border-color: var(--rice); }
+
+  /* Login Overlay */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: linear-gradient(155deg, #0f766e 0%, #115e59 48%, #0f172a 100%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .login-overlay.open { display: flex; }
+  .login-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 390px;
+    width: 100%;
+    padding: 20px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    color: var(--text);
+  }
+  .login-brand {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .login-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 8px;
+    border-radius: 16px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .login-title { font-size: 19px; font-weight: 800; margin: 0; color: var(--text); }
+  .login-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .pin-wrap { position: relative; }
+  .pin-eye-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 6px;
+    font-size: 15px;
+  }
+  .login-error {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .login-hint {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .hdr-sync-btn {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    box-shadow: var(--shadow);
+  }
+  .sync-bar-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .sync-mini-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
@@ -507,13 +634,23 @@
       <h1 class="header-title" id="headerMessName">আমাদের মেস</h1>
       <div class="header-sub" id="headerDateSub">মিল ম্যানেজার হিসাব খাতা</div>
     </div>
-    <div class="rate-badge" id="headerRateBadge">পূর্ণ ৩০৳ • হাফ ২০৳</div>
+    <div class="header-actions">
+      <div class="rate-badge" id="headerRateBadge">পূর্ণ ৩০৳ • হাফ ২০৳</div>
+      <button type="button" class="hdr-sync-btn" id="btnHeaderPull" title="Google Sheet থেকে ডাটা আনুন">🔄 Pull</button>
+    </div>
   </div>
 </header>
 
 <main class="container">
   <!-- TAB 1: DAILY -->
   <section id="view-daily" class="view active">
+    <div class="sync-bar" id="cloudSyncBar">
+      <span id="cloudSyncMiniStatus" class="small-muted" style="font-weight:600;color:#334155;">☁️ অফলাইন মোড</span>
+      <div class="sync-bar-actions">
+        <button type="button" class="btn-soft sync-mini-btn" id="btnQuickPull">↓ Pull</button>
+        <button type="button" class="btn-primary sync-mini-btn" id="btnQuickPush">↑ Sync</button>
+      </div>
+    </div>
     <div id="routineBanner" class="banner warn"></div>
 
     <div class="card">
@@ -766,56 +903,185 @@
     </div>
 
     <div class="card">
-      <h2 class="section-title">Google Sheets লাইভ সিঙ্ক (আগের হিসাবসহ যুক্ত হবে)</h2>
-      <p class="small-muted" style="margin-top: 0;">সিঙ্ক করলে আগের দিনের/মাসের হিসাব মুছে যাবে না—নতুন হিসাব ও মোট হিসাব স্বয়ংক্রিয়ভাবে যুক্ত/আপডেট হবে।</p>
+      <div class="row-between" style="margin-bottom: 6px;">
+        <h2 class="section-title" style="margin: 0;">🔐 লগইন ও মেস অ্যাকাউন্ট</h2>
+        <span class="save-pill" id="authBadge" style="background:var(--primary-soft);color:var(--primary-dark);">লগইন: admin</span>
+      </div>
+      <p class="small-muted" style="margin-top: 0;">আপনি মেসে না থাকলে অন্য কেউ এই <strong>ইউজারনেম + ৬-ডিজিট PIN</strong> ও Sheet URL দিয়ে লগইন করে হিসাব এডিট করতে পারবেন।</p>
+      <div class="row" style="margin-bottom: 8px;">
+        <div class="grow">
+          <label class="field-label" for="authNewUser">নতুন ইউজারনেম</label>
+          <input type="text" id="authNewUser" placeholder="যেমন: messadmin" autocomplete="off" />
+        </div>
+        <div class="grow">
+          <label class="field-label" for="authNewPin">নতুন ৬-ডিজিট PIN</label>
+          <input type="text" id="authNewPin" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="off" />
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-soft grow" id="btnSaveAuth">ইউজারনেম / PIN আপডেট</button>
+        <button type="button" class="btn-danger" id="btnLogout">লগআউট</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Google Sheets লাইভ সিঙ্ক (Pull / Push)</h2>
+      <p class="small-muted" style="margin-top: 0;">আগের হিসাব মুছে যাবে না—<strong>Push</strong> করলে Sheet-এ সেভ হবে এবং <strong>Pull</strong> করলে অন্য ফোনের সর্বশেষ হিসাব এখানে চলে আসবে।</p>
       <div style="margin-bottom: 8px;">
         <label class="field-label" for="setWebhookUrl">Google Apps Script Web App URL</label>
         <input type="text" id="setWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
-      <div class="row" style="margin-bottom: 8px;">
-        <button type="button" class="btn-primary grow" id="btnSyncSheetNow">এখনই Google Sheets-এ সিঙ্ক করুন</button>
-        <button type="button" class="btn-outline" id="btnToggleScript">স্ক্রিপ্ট দেখুন</button>
+      <label class="toggle-row" for="setAutoSync">
+        <span>সেভ করার পর অটো-সিঙ্ক চালু (নেট থাকলে)</span>
+        <input type="checkbox" id="setAutoSync" />
+      </label>
+      <div class="row" style="margin-bottom: 6px;">
+        <button type="button" class="btn-primary grow" id="btnSyncSheetNow">↑ Sheet-এ পাঠান (Push)</button>
+        <button type="button" class="btn-soft grow" id="btnPullSheetNow">↓ Sheet থেকে আনুন (Pull)</button>
+      </div>
+      <div class="row" style="margin-bottom: 6px;">
+        <button type="button" class="btn-outline grow" id="btnToggleScript">নতুন Apps Script দেখুন (Login + Pull)</button>
       </div>
       <div id="syncStatusText" class="small-muted"></div>
       <div id="appsScriptBox" style="display:none; margin-top:8px;">
         <div class="row-between">
-          <span class="small-muted">Google Sheet → Extensions → Apps Script-এ পেস্ট করুন:</span>
+          <span class="small-muted">Google Sheet → Extensions → Apps Script-এ রিপ্লেস করে Deploy করুন:</span>
           <button type="button" class="btn-soft" id="btnCopyScript" style="padding:5px 10px;font-size:12px;">কপি</button>
         </div>
-        <pre class="script-pre" id="appsScriptCode">function doPost(e) {
-  var data = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-
-  // 1) Daily_Log: আগের সব হিসাব রাখে ও নতুন/আপডেট হিসাব যুক্ত করে
-  var dailySheet = ss.getSheetByName("Daily_Log") || ss.insertSheet("Daily_Log");
-  if (dailySheet.getLastRow() === 0) {
-    dailySheet.appendRow(["তারিখ","আইডি","নাম","সকাল","দুপুর","রাত","গেষ্ট","চাল (পট)","বাজার (৳)"]);
-  }
-  var existingDaily = dailySheet.getDataRange().getValues();
-  var keyRow = {};
-  for (var i = 1; i < existingDaily.length; i++) {
-    keyRow[existingDaily[i][0] + "|" + existingDaily[i][1]] = i + 1;
-  }
-  (data.dailyRows || []).forEach(function(r) {
-    var k = r.date + "|" + r.id;
-    var rowVals = [r.date, r.id, r.name, r.morning, r.noon, r.night, r.guest, r.rice, r.charge];
-    if (keyRow[k]) {
-      dailySheet.getRange(keyRow[k], 1, 1, 9).setValues([rowVals]);
-    } else {
-      dailySheet.appendRow(rowVals);
-    }
-  });
-
-  // 2) Hajira_Khata: মাসের হাজিরা খাতা ও সর্বমোট হিসাব
-  var tabName = "Hajira_" + (data.month || "Current");
-  var hSheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
-  hSheet.clear();
-  if (data.hajiraMatrix && data.hajiraMatrix.length > 0) {
-    hSheet.getRange(1, 1, data.hajiraMatrix.length, data.hajiraMatrix[0].length).setValues(data.hajiraMatrix);
-  }
-
-  return ContentService.createTextOutput(JSON.stringify({ok:true, syncedAt: new Date().toISOString()}))
+        <pre class="script-pre" id="appsScriptCode">function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  return jsonOut({ ok: true, service: "Mil Manager Sync API" });
+}
+
+function getAuthSheet(ss) {
+  var sh = ss.getSheetByName("App_Auth") || ss.insertSheet("App_Auth");
+  if (sh.getLastRow() < 1) {
+    sh.getRange(1, 1, 2, 2).setValues([
+      ["username", "pin"],
+      ["admin", "123456"]
+    ]);
+  }
+  return sh;
+}
+
+function getSavedAuth(ss) {
+  var sh = getAuthSheet(ss);
+  var vals = sh.getRange(2, 1, 1, 2).getValues()[0];
+  return {
+    username: String(vals[0] || "admin").trim(),
+    pin: String(vals[1] || "123456").trim()
+  };
+}
+
+function checkAuth(ss, u, p) {
+  var saved = getSavedAuth(ss);
+  return String(u || "").trim().toLowerCase() === saved.username.toLowerCase()
+    && String(p || "").trim() === saved.pin;
+}
+
+function saveBackup(ss, stateObj, updatedAt, updatedBy) {
+  var sh = ss.getSheetByName("App_Backup") || ss.insertSheet("App_Backup");
+  sh.clear();
+  var raw = JSON.stringify(stateObj || {});
+  var chunkSize = 40000;
+  var rows = [["meta", String(updatedAt || Date.now()), String(updatedBy || "")]];
+  for (var i = 0; i < raw.length; i += chunkSize) {
+    rows.push(["chunk", raw.slice(i, i + chunkSize), ""]);
+  }
+  sh.getRange(1, 1, rows.length, 3).setValues(rows);
+}
+
+function readBackup(ss) {
+  var sh = ss.getSheetByName("App_Backup");
+  if (!sh || sh.getLastRow() < 2) return null;
+  var vals = sh.getRange(1, 1, sh.getLastRow(), 3).getValues();
+  var updatedAt = Number(vals[0][1]) || 0;
+  var updatedBy = String(vals[0][2] || "");
+  var raw = "";
+  for (var i = 1; i < vals.length; i++) {
+    if (vals[i][0] === "chunk") raw += String(vals[i][1] || "");
+  }
+  if (!raw) return null;
+  return { state: JSON.parse(raw), updatedAt: updatedAt, updatedBy: updatedBy };
+}
+
+function doPost(e) {
+  try {
+    var data = JSON.parse((e.postData && e.postData.contents) || "{}");
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var action = data.action || "push";
+    var u = data.username || "";
+    var p = data.pin || "";
+
+    if (!checkAuth(ss, u, p)) {
+      return jsonOut({ ok: false, error: "ভুল ইউজারনেম বা ৬-ডিজিট PIN" });
+    }
+
+    if (action === "login" || action === "pull") {
+      var backup = readBackup(ss);
+      var saved = getSavedAuth(ss);
+      return jsonOut({
+        ok: true,
+        action: action,
+        username: saved.username,
+        hasBackup: !!backup,
+        updatedAt: backup ? backup.updatedAt : 0,
+        updatedBy: backup ? backup.updatedBy : "",
+        state: backup ? backup.state : null
+      });
+    }
+
+    if (action === "updateAuth") {
+      var nu = String(data.newUsername || "").trim();
+      var np = String(data.newPin || "").trim();
+      if (!nu || !/^\d{6}$/.test(np)) {
+        return jsonOut({ ok: false, error: "সঠিক ইউজারনেম ও ৬-ডিজিট PIN দিন" });
+      }
+      var authSheet = getAuthSheet(ss);
+      authSheet.getRange(2, 1, 1, 2).setValues([[nu, np]]);
+      return jsonOut({ ok: true, action: "updateAuth", username: nu });
+    }
+
+    // Default: push (Daily_Log + Hajira_YYYY-MM + Full App_Backup)
+    var dailySheet = ss.getSheetByName("Daily_Log") || ss.insertSheet("Daily_Log");
+    if (dailySheet.getLastRow() === 0) {
+      dailySheet.appendRow(["তারিখ","আইডি","নাম","সকাল","দুপুর","রাত","গেষ্ট","চাল (পট)","বাজার (৳)"]);
+    }
+    var existingDaily = dailySheet.getDataRange().getValues();
+    var keyRow = {};
+    for (var i = 1; i < existingDaily.length; i++) {
+      keyRow[existingDaily[i][0] + "|" + existingDaily[i][1]] = i + 1;
+    }
+    (data.dailyRows || []).forEach(function(r) {
+      var k = r.date + "|" + r.id;
+      var rowVals = [r.date, r.id, r.name, r.morning, r.noon, r.night, r.guest, r.rice, r.charge];
+      if (keyRow[k]) {
+        dailySheet.getRange(keyRow[k], 1, 1, 9).setValues([rowVals]);
+      } else {
+        dailySheet.appendRow(rowVals);
+      }
+    });
+
+    var tabName = "Hajira_" + (data.month || "Current");
+    var hSheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+    hSheet.clear();
+    if (data.hajiraMatrix && data.hajiraMatrix.length > 0) {
+      hSheet.getRange(1, 1, data.hajiraMatrix.length, data.hajiraMatrix[0].length).setValues(data.hajiraMatrix);
+    }
+
+    var ts = Number(data.updatedAt) || Date.now();
+    if (data.fullState) {
+      saveBackup(ss, data.fullState, ts, u);
+    }
+
+    return jsonOut({ ok: true, action: "push", updatedAt: ts, syncedAt: new Date().toISOString() });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
 }</pre>
       </div>
     </div>
@@ -928,6 +1194,40 @@
   </div>
 </div>
 
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-icon">🍲</div>
+      <h2 class="login-title">Mil Manager</h2>
+      <div class="login-sub">মেস হিসাব খাতায় লগইন করুন</div>
+    </div>
+    <div id="loginErrorBox" class="login-error"></div>
+    <div style="margin-bottom: 10px;">
+      <label class="field-label" for="loginUsername">ইউজারনেম</label>
+      <input type="text" id="loginUsername" placeholder="যেমন: admin" autocomplete="username" />
+    </div>
+    <div style="margin-bottom: 10px;">
+      <label class="field-label" for="loginPin">৬-ডিজিট PIN</label>
+      <div class="pin-wrap">
+        <input type="password" id="loginPin" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="current-password" style="padding-right: 38px; letter-spacing: 3px; font-weight: 700;" />
+        <button type="button" class="pin-eye-btn" id="btnTogglePinEye" title="PIN দেখুন">👁</button>
+      </div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label class="field-label" for="loginWebhookUrl">Google Sheet Web App URL (অনলাইন সিঙ্কের জন্য)</label>
+      <input type="text" id="loginWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+    <button type="button" class="btn-primary btn-block" id="btnLoginSubmit" style="padding: 12px; font-size: 14px;">🔐 লগইন ও ডাটা আনুন (Auto-Pull)</button>
+    <div style="margin-top: 8px;">
+      <button type="button" class="btn-outline btn-block" id="btnLoginOfflineSkip" style="padding: 9px; font-size: 12px;">অফলাইনে লোকাল হিসাব খুলুন</button>
+    </div>
+    <div class="login-hint">
+      ডিফল্ট: ইউজারনেম <strong>admin</strong> • PIN <strong>123456</strong><br />
+      প্রথমবার লগইনের পর <strong>এক্সপোর্ট → লগইন ও মেস অ্যাকাউন্ট</strong> থেকে বদলাতে পারবেন।
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -961,7 +1261,19 @@
         guestFullRate: 30,  // গেষ্ট পূর্ণ মিল
         guestHalfRate: 20,  // গেষ্ট হাফ মিল
         ricePerMeal: 1,   // প্রতি মিলে ডিফল্ট চাল পট
-        webhookUrl: ""
+        webhookUrl: "",
+        autoSync: true
+      },
+      auth: {
+        username: "admin",
+        pin: "123456",
+        loggedIn: false
+      },
+      syncMeta: {
+        updatedAt: 0,
+        lastPullAt: 0,
+        lastPushAt: 0,
+        lastBy: ""
       },
       boarders,
       nextBoarderId: 26,
@@ -980,6 +1292,8 @@
       const def = defaultState();
       const merged = {
         settings: Object.assign({}, def.settings, p.settings || {}),
+        auth: Object.assign({}, def.auth, p.auth || {}),
+        syncMeta: Object.assign({}, def.syncMeta, p.syncMeta || {}),
         boarders: Array.isArray(p.boarders) && p.boarders.length > 0 ? p.boarders : def.boarders,
         nextBoarderId: p.nextBoarderId || (Math.max(0, ...(p.boarders || []).map((b) => b.id || 0)) + 1),
         meals: p.meals || {},
@@ -1011,7 +1325,12 @@
     }
   }
 
-  function saveState() {
+  function saveState(markDirty) {
+    if (markDirty) {
+      state.syncMeta = state.syncMeta || { updatedAt: 0, lastPullAt: 0, lastPushAt: 0, lastBy: "" };
+      state.syncMeta.updatedAt = Date.now();
+      state.syncMeta.lastBy = (state.auth && state.auth.username) || "admin";
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (err) {
@@ -1261,9 +1580,11 @@
       });
       state.meals[activeDate] = out;
       delete state.drafts[activeDate];
-      saveState();
+      saveState(true);
       renderRoutineBanner();
+      updateCloudSyncBar();
       showToast(`✅ ${activeDate} তারিখের হিসাব সেভ হয়েছে (${t.charge}৳)`);
+      maybeAutoPush();
     }, "হ্যাঁ, সেভ করুন", false);
   }
 
@@ -1502,6 +1823,11 @@
     document.getElementById("setGuestHalfRate").value = state.settings.guestHalfRate;
     document.getElementById("setRicePerMeal").value = state.settings.ricePerMeal;
     document.getElementById("setWebhookUrl").value = state.settings.webhookUrl || "";
+    document.getElementById("setAutoSync").checked = state.settings.autoSync !== false;
+    document.getElementById("authNewUser").value = (state.auth && state.auth.username) || "admin";
+    document.getElementById("authNewPin").value = (state.auth && state.auth.pin) || "123456";
+    document.getElementById("authBadge").textContent = `লগইন: ${(state.auth && state.auth.username) || "admin"}`;
+    updateCloudSyncBar();
 
     const wrap = document.getElementById("boarderEditList");
     wrap.innerHTML = state.boarders.map((b) => `
@@ -1621,15 +1947,99 @@
     showToast(`monthly_summary_${monthPrefix}.csv ডাউনলোড হয়েছে`);
   }
 
-  async function syncToGoogleSheet(monthPrefix) {
+  function formatShortTime(ts) {
+    if (!ts) return "";
+    return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function updateCloudSyncBar(customMsg) {
+    const el = document.getElementById("cloudSyncMiniStatus");
+    if (!el) return;
+    const url = (state.settings.webhookUrl || "").trim();
+    const user = (state.auth && state.auth.username) || "admin";
+    if (customMsg) {
+      el.textContent = customMsg;
+      return;
+    }
+    if (!url || !url.startsWith("https://")) {
+      el.textContent = `👤 ${user} • অফলাইন (URL দেওয়া হয়নি)`;
+      return;
+    }
+    const lastTs = Math.max(state.syncMeta.lastPushAt || 0, state.syncMeta.lastPullAt || 0);
+    if (lastTs > 0) {
+      el.textContent = `☁️ ${user} • সিঙ্ক ${formatShortTime(lastTs)}`;
+    } else {
+      el.textContent = `☁️ ${user} • সিঙ্ক প্রস্তুত`;
+    }
+  }
+
+  function buildFullShareableState() {
+    return {
+      settings: Object.assign({}, state.settings),
+      boarders: state.boarders,
+      nextBoarderId: state.nextBoarderId,
+      meals: state.meals,
+      deposits: state.deposits,
+      riceDeposits: state.riceDeposits || []
+    };
+  }
+
+  function applyRemoteState(remote, remoteUpdatedAt, remoteBy) {
+    if (!remote || !Array.isArray(remote.boarders)) return false;
+    const keepUrl = (state.settings.webhookUrl || "").trim();
+    const keepAuto = state.settings.autoSync !== false;
+    state.settings = Object.assign({}, state.settings, remote.settings || {});
+    state.settings.webhookUrl = keepUrl || (remote.settings && remote.settings.webhookUrl) || "";
+    state.settings.autoSync = keepAuto;
+    state.boarders = remote.boarders;
+    state.nextBoarderId = remote.nextBoarderId || (Math.max(0, ...remote.boarders.map((b) => b.id || 0)) + 1);
+    state.meals = remote.meals || {};
+    state.deposits = Array.isArray(remote.deposits) ? remote.deposits : [];
+    state.riceDeposits = Array.isArray(remote.riceDeposits) ? remote.riceDeposits : [];
+    state.drafts = {};
+    state.syncMeta.updatedAt = Number(remoteUpdatedAt) || Date.now();
+    state.syncMeta.lastPullAt = Date.now();
+    state.syncMeta.lastBy = remoteBy || state.syncMeta.lastBy || "";
+    saveState(false);
+    updateHeader();
+    loadWorkingDay(activeDate);
+    renderDailyList();
+    renderDepositOptions();
+    renderDepositsTable();
+    renderSummary();
+    renderSettings();
+    updateCloudSyncBar();
+    return true;
+  }
+
+  async function callSheetApi(url, payload) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      throw new Error("Apps Script থেকে সঠিক উত্তর আসেনি—নতুন কোডটি Deploy করুন");
+    }
+  }
+
+  async function syncToGoogleSheet(monthPrefix, silent) {
     const url = (state.settings.webhookUrl || "").trim();
     const statusEl = document.getElementById("syncStatusText");
     if (!url || !url.startsWith("https://")) {
-      showToast("সঠিক https:// Web App URL দিন");
-      statusEl.textContent = "সিঙ্কের জন্য বৈধ https:// Web App URL প্রয়োজন।";
-      return;
+      if (!silent) {
+        showToast("সঠিক https:// Web App URL দিন");
+        statusEl.textContent = "সিঙ্কের জন্য বৈধ https:// Web App URL প্রয়োজন।";
+      }
+      return false;
     }
-    statusEl.textContent = "Google Sheets-এ আগের হিসাবসহ সিঙ্ক হচ্ছে...";
+    if (!silent) {
+      statusEl.textContent = "Google Sheets-এ ডাটা পাঠানো হচ্ছে (Push)...";
+      updateCloudSyncBar("⏳ Sheet-এ পাঠানো হচ্ছে...");
+    }
     const dailyRows = [];
     Object.keys(state.meals).filter((d) => d.startsWith(monthPrefix)).sort().forEach((dStr) => {
       state.boarders.forEach((b) => {
@@ -1642,24 +2052,115 @@
         });
       });
     });
+    const ts = state.syncMeta.updatedAt || Date.now();
     const payload = {
+      action: "push",
+      username: (state.auth && state.auth.username) || "admin",
+      pin: (state.auth && state.auth.pin) || "123456",
       month: monthPrefix,
       messName: state.settings.messName,
+      updatedAt: ts,
       dailyRows,
-      hajiraMatrix: buildHajiraMatrix(monthPrefix)
+      hajiraMatrix: buildHajiraMatrix(monthPrefix),
+      fullState: buildFullShareableState()
     };
     try {
-      await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      statusEl.textContent = `✅ সর্বশেষ সিঙ্ক: ${nowTimeLabel()} (${monthPrefix}) — Daily_Log ও Hajira_${monthPrefix} আপডেট হয়েছে।`;
-      showToast("Google Sheets-এ সফলভাবে সিঙ্ক হয়েছে!");
+      const data = await callSheetApi(url, payload);
+      if (!data.ok) {
+        const errMsg = data.error || "সিঙ্ক ব্যর্থ হয়েছে";
+        statusEl.textContent = "❌ " + errMsg;
+        updateCloudSyncBar("⚠️ " + errMsg);
+        if (!silent) showToast(errMsg);
+        return false;
+      }
+      state.syncMeta.lastPushAt = Date.now();
+      state.syncMeta.updatedAt = Number(data.updatedAt) || ts;
+      saveState(false);
+      statusEl.textContent = `✅ সর্বশেষ Push: ${nowTimeLabel()} (${monthPrefix}) — Daily_Log, Hajira_${monthPrefix} ও App_Backup আপডেট হয়েছে।`;
+      updateCloudSyncBar();
+      if (!silent) showToast("Google Sheets-এ সফলভাবে সিঙ্ক হয়েছে!");
+      return true;
     } catch (err) {
-      statusEl.textContent = "সিঙ্ক করা যায়নি—ইন্টারনেট বা Apps Script URL চেক করুন।";
-      showToast("সিঙ্ক ব্যর্থ হয়েছে");
+      statusEl.textContent = "সিঙ্ক করা যায়নি—ইন্টারনেট বা নতুন Apps Script URL চেক করুন।";
+      updateCloudSyncBar("⚠️ অফলাইন / সিঙ্ক হয়নি");
+      if (!silent) showToast("সিঙ্ক ব্যর্থ হয়েছে (অফলাইন?)");
+      return false;
     }
+  }
+
+  async function pullFromGoogleSheet(silent, onlyIfNewer) {
+    const url = (state.settings.webhookUrl || "").trim();
+    const statusEl = document.getElementById("syncStatusText");
+    if (!url || !url.startsWith("https://")) {
+      if (!silent) {
+        showToast("প্রথমে সঠিক https:// Web App URL দিন");
+        statusEl.textContent = "Pull করার জন্য বৈধ https:// Web App URL প্রয়োজন।";
+      }
+      return false;
+    }
+    if (!silent) {
+      statusEl.textContent = "Google Sheets থেকে সর্বশেষ হিসাব আনা হচ্ছে (Pull)...";
+      updateCloudSyncBar("⏳ Sheet থেকে আনা হচ্ছে...");
+    }
+    try {
+      const data = await callSheetApi(url, {
+        action: "pull",
+        username: (state.auth && state.auth.username) || "admin",
+        pin: (state.auth && state.auth.pin) || "123456"
+      });
+      if (!data.ok) {
+        const errMsg = data.error || "লগইন বা Pull ব্যর্থ হয়েছে";
+        statusEl.textContent = "❌ " + errMsg;
+        updateCloudSyncBar("⚠️ " + errMsg);
+        if (!silent) showToast(errMsg);
+        return false;
+      }
+      if (!data.hasBackup || !data.state) {
+        state.syncMeta.lastPullAt = Date.now();
+        saveState(false);
+        statusEl.textContent = "ℹ️ Sheet-এ এখনো কোনো ব্যাকআপ নেই—প্রথমে Push করুন।";
+        updateCloudSyncBar();
+        if (!silent) showToast("Sheet-এ এখনো ডাটা নেই—প্রথমে Push করুন");
+        return true;
+      }
+      const remoteTs = Number(data.updatedAt) || 0;
+      const localTs = Number(state.syncMeta.updatedAt) || 0;
+      if (onlyIfNewer && remoteTs <= localTs) {
+        state.syncMeta.lastPullAt = Date.now();
+        saveState(false);
+        updateCloudSyncBar();
+        return true;
+      }
+      applyRemoteState(data.state, remoteTs, data.updatedBy);
+      statusEl.textContent = `✅ সর্বশেষ Pull: ${nowTimeLabel()} (আপডেটকারী: ${data.updatedBy || "Sheet"})`;
+      if (!silent) showToast("Sheet থেকে সর্বশেষ হিসাব চলে এসেছে!");
+      return true;
+    } catch (err) {
+      statusEl.textContent = "Pull করা যায়নি—ইন্টারনেট বা Apps Script URL চেক করুন।";
+      updateCloudSyncBar("⚠️ অফলাইন / Pull হয়নি");
+      if (!silent) showToast("Pull ব্যর্থ হয়েছে (অফলাইন?)");
+      return false;
+    }
+  }
+
+  function maybeAutoPush() {
+    if (state.settings.autoSync !== false && (state.settings.webhookUrl || "").trim().startsWith("https://")) {
+      syncToGoogleSheet(activeDate.slice(0, 7), true);
+    }
+  }
+
+  function showLoginOverlay() {
+    document.getElementById("loginUsername").value = (state.auth && state.auth.username) || "";
+    document.getElementById("loginPin").value = "";
+    document.getElementById("loginWebhookUrl").value = (state.settings && state.settings.webhookUrl) || "";
+    const errBox = document.getElementById("loginErrorBox");
+    errBox.style.display = "none";
+    errBox.textContent = "";
+    document.getElementById("loginOverlay").classList.add("open");
+  }
+
+  function hideLoginOverlay() {
+    document.getElementById("loginOverlay").classList.remove("open");
   }
 
   function escapeHtml(str) {
@@ -1841,11 +2342,12 @@
       `তারিখ: ${date}\nবর্ডার: ${b ? b.name : boarderId}\nপরিমাণ: ${label}\nমাধ্যম: ${note || "-"}\n\nসেভ করবেন?`,
       () => {
         state.deposits.push({ id: Date.now(), date, boarderId, amount, note });
-        saveState();
+        saveState(true);
         document.getElementById("depAmount").value = "";
         document.getElementById("depNote").value = "";
         renderDepositsTable();
         showToast(`${label} সেভ হয়েছে!`);
+        maybeAutoPush();
       }
     );
   });
@@ -1864,11 +2366,12 @@
       () => {
         if (!Array.isArray(state.riceDeposits)) state.riceDeposits = [];
         state.riceDeposits.push({ id: Date.now(), date, boarderId, pots, note });
-        saveState();
+        saveState(true);
         document.getElementById("riceDepPot").value = "";
         document.getElementById("riceDepNote").value = "";
         renderDepositsTable();
         showToast(`${label} সেভ হয়েছে!`);
+        maybeAutoPush();
       }
     );
   });
@@ -1879,9 +2382,10 @@
     const id = Number(btn.dataset.delRicedep);
     openConfirm("চাল জমা মুছে ফেলুন", "আপনি কি এই চাল জমা এন্ট্রিটি মুছে ফেলতে চান?", () => {
       state.riceDeposits = (state.riceDeposits || []).filter((d) => d.id !== id);
-      saveState();
+      saveState(true);
       renderDepositsTable();
       showToast("চাল জমা এন্ট্রি মুছে ফেলা হয়েছে");
+      maybeAutoPush();
     }, "হ্যাঁ, মুছুন", true);
   });
 
@@ -1891,9 +2395,10 @@
     const id = Number(btn.dataset.delDep);
     openConfirm("জমা মুছে ফেলুন", "আপনি কি এই জমা এন্ট্রিটি মুছে ফেলতে চান?", () => {
       state.deposits = state.deposits.filter((d) => d.id !== id);
-      saveState();
+      saveState(true);
       renderDepositsTable();
       showToast("জমা এন্ট্রি মুছে ফেলা হয়েছে");
+      maybeAutoPush();
     }, "হ্যাঁ, মুছুন", true);
   });
 
@@ -1916,7 +2421,8 @@
       () => {
         delete state.meals[dStr];
         delete state.drafts[dStr];
-        saveState();
+        saveState(true);
+        maybeAutoPush();
         if (activeDate === dStr) { loadWorkingDay(dStr); renderDailyList(); }
         renderSummary();
         showToast(`${dStr} তারিখের হিসাব রিসেট হয়েছে`);
@@ -1941,8 +2447,169 @@
 
   document.getElementById("btnSyncSheetNow").addEventListener("click", () => {
     state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
-    saveState();
-    syncToGoogleSheet(document.getElementById("exportMonth").value || currentMonthStr());
+    state.settings.autoSync = document.getElementById("setAutoSync").checked;
+    saveState(false);
+    syncToGoogleSheet(document.getElementById("exportMonth").value || currentMonthStr(), false);
+  });
+
+  document.getElementById("btnPullSheetNow").addEventListener("click", () => {
+    state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
+    saveState(false);
+    pullFromGoogleSheet(false, false);
+  });
+
+  document.getElementById("btnHeaderPull").addEventListener("click", () => {
+    pullFromGoogleSheet(false, false);
+  });
+
+  document.getElementById("btnQuickPull").addEventListener("click", () => {
+    pullFromGoogleSheet(false, false);
+  });
+
+  document.getElementById("btnQuickPush").addEventListener("click", () => {
+    syncToGoogleSheet(activeDate.slice(0, 7), false);
+  });
+
+  document.getElementById("setAutoSync").addEventListener("change", (e) => {
+    state.settings.autoSync = e.target.checked;
+    saveState(false);
+    showToast(e.target.checked ? "অটো-সিঙ্ক চালু হয়েছে" : "অটো-সিঙ্ক বন্ধ হয়েছে");
+  });
+
+  document.getElementById("btnSaveAuth").addEventListener("click", async () => {
+    const nu = document.getElementById("authNewUser").value.trim();
+    const np = document.getElementById("authNewPin").value.trim();
+    if (!nu) { showToast("ইউজারনেম লিখুন"); return; }
+    if (!/^\d{6}$/.test(np)) { showToast("PIN অবশ্যই ৬ ডিজিটের সংখ্যা হতে হবে"); return; }
+    openConfirm("লগইন তথ্য আপডেট", `নতুন ইউজারনেম: ${nu}\nনতুন PIN: ${np}\n\nআপডেট করবেন?`, async () => {
+      const oldUser = (state.auth && state.auth.username) || "admin";
+      const oldPin = (state.auth && state.auth.pin) || "123456";
+      const url = (state.settings.webhookUrl || "").trim();
+      if (url && url.startsWith("https://")) {
+        try {
+          const res = await callSheetApi(url, {
+            action: "updateAuth",
+            username: oldUser,
+            pin: oldPin,
+            newUsername: nu,
+            newPin: np
+          });
+          if (!res.ok) {
+            showToast(res.error || "Sheet-এ PIN আপডেট করা যায়নি");
+            return;
+          }
+        } catch (err) {
+          showToast("অফলাইন: আপাতত শুধু ফোনে আপডেট হয়েছে");
+        }
+      }
+      state.auth.username = nu;
+      state.auth.pin = np;
+      state.auth.loggedIn = true;
+      saveState(false);
+      document.getElementById("authBadge").textContent = `লগইন: ${nu}`;
+      updateCloudSyncBar();
+      showToast("ইউজারনেম ও ৬-ডিজিট PIN আপডেট হয়েছে!");
+    });
+  });
+
+  document.getElementById("btnLogout").addEventListener("click", () => {
+    openConfirm("লগআউট করবেন?", "লগআউট করলে আবার ইউজারনেম ও ৬-ডিজিট PIN দিয়ে ঢুকতে হবে (ডাটা মুছবে না)।", () => {
+      state.auth.loggedIn = false;
+      saveState(false);
+      showLoginOverlay();
+    }, "হ্যাঁ, লগআউট", true);
+  });
+
+  document.getElementById("btnTogglePinEye").addEventListener("click", () => {
+    const inp = document.getElementById("loginPin");
+    inp.type = inp.type === "password" ? "text" : "password";
+  });
+
+  document.getElementById("btnLoginSubmit").addEventListener("click", async () => {
+    const u = document.getElementById("loginUsername").value.trim();
+    const p = document.getElementById("loginPin").value.trim();
+    const url = document.getElementById("loginWebhookUrl").value.trim();
+    const errBox = document.getElementById("loginErrorBox");
+    const btn = document.getElementById("btnLoginSubmit");
+    errBox.style.display = "none";
+
+    if (!u) {
+      errBox.textContent = "ইউজারনেম লিখুন।";
+      errBox.style.display = "block";
+      return;
+    }
+    if (!/^\d{6}$/.test(p)) {
+      errBox.textContent = "PIN অবশ্যই ৬ ডিজিটের সংখ্যা হতে হবে (যেমন: 123456)।";
+      errBox.style.display = "block";
+      return;
+    }
+
+    if (url && url.startsWith("https://")) {
+      btn.disabled = true;
+      btn.textContent = "⏳ যাচাই ও ডাটা আনা হচ্ছে...";
+      try {
+        const res = await callSheetApi(url, { action: "login", username: u, pin: p });
+        btn.disabled = false;
+        btn.textContent = "🔐 লগইন ও ডাটা আনুন (Auto-Pull)";
+        if (!res.ok) {
+          errBox.textContent = res.error || "ভুল ইউজারনেম বা ৬-ডিজিট PIN!";
+          errBox.style.display = "block";
+          return;
+        }
+        state.settings.webhookUrl = url;
+        state.auth = { username: res.username || u, pin: p, loggedIn: true };
+        if (res.hasBackup && res.state) {
+          applyRemoteState(res.state, res.updatedAt, res.updatedBy);
+          showToast("✅ লগইন ও সর্বশেষ হিসাব Pull হয়েছে!");
+        } else {
+          saveState(false);
+          updateCloudSyncBar();
+          showToast("✅ লগইন সফল হয়েছে (Sheet-এ এখনো ব্যাকআপ নেই)");
+        }
+        hideLoginOverlay();
+        return;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "🔐 লগইন ও ডাটা আনুন (Auto-Pull)";
+        // Fallback to local offline login if credentials match locally
+        const localU = ((state.auth && state.auth.username) || "admin").toLowerCase();
+        const localP = (state.auth && state.auth.pin) || "123456";
+        if (u.toLowerCase() === localU && p === localP) {
+          state.settings.webhookUrl = url;
+          state.auth.loggedIn = true;
+          saveState(false);
+          updateCloudSyncBar();
+          hideLoginOverlay();
+          showToast("অফলাইন মোডে লগইন হয়েছে (নেট এলে Pull করুন)");
+          return;
+        }
+        errBox.textContent = "ইন্টারনেট বা Apps Script URL চেক করুন (নতুন Script Deploy করা আছে তো?)।";
+        errBox.style.display = "block";
+        return;
+      }
+    }
+
+    // No URL provided — local offline login check
+    const localU = ((state.auth && state.auth.username) || "admin").toLowerCase();
+    const localP = (state.auth && state.auth.pin) || "123456";
+    if (u.toLowerCase() !== localU || p !== localP) {
+      errBox.textContent = "ভুল ইউজারনেম বা ৬-ডিজিট PIN! (ডিফল্ট: admin / 123456)";
+      errBox.style.display = "block";
+      return;
+    }
+    state.auth.loggedIn = true;
+    saveState(false);
+    updateCloudSyncBar();
+    hideLoginOverlay();
+    showToast("✅ অফলাইন মোডে লগইন হয়েছে");
+  });
+
+  document.getElementById("btnLoginOfflineSkip").addEventListener("click", () => {
+    state.auth.loggedIn = true;
+    saveState(false);
+    updateCloudSyncBar();
+    hideLoginOverlay();
+    showToast("অফলাইন লোকাল হিসাব খোলা হয়েছে");
   });
 
   document.getElementById("btnToggleScript").addEventListener("click", () => {
@@ -1971,148 +2638,3 @@
   document.getElementById("btnSaveSettings").addEventListener("click", () => {
     const messName = document.getElementById("setMessName").value.trim() || "আমাদের মেস";
     const fullRate = Number(document.getElementById("setFullRate").value);
-    const halfRate = Number(document.getElementById("setHalfRate").value);
-    const guestFullRate = Number(document.getElementById("setGuestFullRate").value);
-    const guestHalfRate = Number(document.getElementById("setGuestHalfRate").value);
-    const ricePerMeal = Number(document.getElementById("setRicePerMeal").value);
-    openConfirm("সেটিংস সেভ করবেন?", `মেস: ${messName}\nপূর্ণ: ${fullRate}৳ | হাফ: ${halfRate}৳\nগেষ্ট পূর্ণ: ${guestFullRate}৳ | গেষ্ট হাফ: ${guestHalfRate}৳`, () => {
-      state.settings.messName = messName;
-      state.settings.fullRate = Number.isFinite(fullRate) && fullRate >= 0 ? fullRate : 30;
-      state.settings.halfRate = Number.isFinite(halfRate) && halfRate >= 0 ? halfRate : 20;
-      state.settings.guestFullRate = Number.isFinite(guestFullRate) && guestFullRate >= 0 ? guestFullRate : 30;
-      state.settings.guestHalfRate = Number.isFinite(guestHalfRate) && guestHalfRate >= 0 ? guestHalfRate : 20;
-      state.settings.ricePerMeal = Number.isFinite(ricePerMeal) && ricePerMeal >= 0 ? ricePerMeal : 1;
-      state.settings.webhookUrl = document.getElementById("setWebhookUrl").value.trim();
-      saveState();
-      updateHeader();
-      renderDailyList();
-      showToast("সেটিংস সেভ হয়েছে!");
-    });
-  });
-
-  document.getElementById("btnAddBoarder").addEventListener("click", () => {
-    const nameInput = document.getElementById("newBoarderName");
-    const name = nameInput.value.trim();
-    if (!name) { showToast("নতুন বর্ডারের নাম লিখুন"); return; }
-    openConfirm("নতুন বর্ডার যোগ করুন", `"${name}" কে বর্ডার তালিকায় যোগ করবেন?`, () => {
-      const id = state.nextBoarderId || (state.boarders.length + 1);
-      state.boarders.push({ id, name, phone: "" });
-      state.nextBoarderId = id + 1;
-      workingDay[id] = { morning: 0, noon: 0, night: 0, guest: 0, rice: 0 };
-      saveState();
-      nameInput.value = "";
-      updateHeader();
-      renderSettings();
-      renderDailyList();
-      renderDepositOptions();
-      showToast(`"${name}" যোগ হয়েছে!`);
-    });
-  });
-
-  document.getElementById("boarderEditList").addEventListener("click", (e) => {
-    const delBtn = e.target.closest("[data-del-boarder]");
-    if (!delBtn) return;
-    const bid = Number(delBtn.dataset.delBoarder);
-    const b = state.boarders.find((x) => x.id === bid);
-    if (!b) return;
-    openConfirm("বর্ডার বাতিল করুন", `"${b.name}" কে তালিকা থেকে বাতিল করবেন?`, () => {
-      state.boarders = state.boarders.filter((x) => x.id !== bid);
-      saveState();
-      updateHeader();
-      loadWorkingDay(activeDate);
-      renderSettings();
-      renderDailyList();
-      renderDepositOptions();
-      renderSummary();
-      showToast("বর্ডার বাতিল করা হয়েছে");
-    }, "হ্যাঁ, বাতিল", true);
-  });
-
-  document.getElementById("btnSaveBoarders").addEventListener("click", () => {
-    openConfirm("সব নাম সেভ করবেন?", "বর্ডারদের পরিবর্তিত নাম ও ফোন নম্বর সেভ করবেন?", () => {
-      state.boarders.forEach((b) => {
-        const nameEl = document.querySelector(`[data-bname="${b.id}"]`);
-        const phoneEl = document.querySelector(`[data-bphone="${b.id}"]`);
-        if (nameEl && nameEl.value.trim()) b.name = nameEl.value.trim();
-        if (phoneEl) b.phone = phoneEl.value.trim();
-      });
-      saveState();
-      renderDailyList();
-      renderDepositOptions();
-      renderSummary();
-      showToast("বর্ডারদের নাম আপডেট হয়েছে!");
-    });
-  });
-
-  document.getElementById("btnBackupJson").addEventListener("click", () => {
-    downloadFile(`mess_backup_${todayStr()}.json`, JSON.stringify(state, null, 2), "application/json");
-    showToast("ব্যাকআপ JSON ডাউনলোড হয়েছে");
-  });
-
-  document.getElementById("inputRestoreJson").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        if (parsed && Array.isArray(parsed.boarders) && parsed.meals) {
-          state = parsed;
-          if (!state.drafts) state.drafts = {};
-          if (!Array.isArray(state.riceDeposits)) state.riceDeposits = [];
-          saveState();
-          updateHeader();
-          loadWorkingDay(activeDate);
-          renderDailyList();
-          renderDepositOptions();
-          renderDepositsTable();
-          renderSettings();
-          showToast("ব্যাকআপ রিস্টোর হয়েছে!");
-        } else {
-          showToast("সঠিক ব্যাকআপ ফাইল নয়");
-        }
-      } catch (err) {
-        showToast("ফাইল পড়তে সমস্যা হয়েছে");
-      }
-      e.target.value = "";
-    };
-    reader.readAsText(file);
-  });
-
-  document.getElementById("btnResetAll").addEventListener("click", () => {
-    openConfirm("সব ডাটা রিসেট করুন", "সব মিল, চাল, জমা ও বর্ডার নাম মুছে ডিফল্ট অবস্থায় ফিরে যাবে। নিশ্চিত?", () => {
-      state = defaultState();
-      saveState();
-      updateHeader();
-      loadWorkingDay(todayStr());
-      renderDailyList();
-      renderDepositOptions();
-      renderDepositsTable();
-      renderSettings();
-      showToast("সব ডাটা রিসেট হয়েছে");
-    }, "হ্যাঁ, রিসেট দিন", true);
-  });
-
-  document.getElementById("modalCancel").addEventListener("click", closeConfirm);
-  document.getElementById("modalOk").addEventListener("click", () => {
-    const cb = confirmCallback;
-    closeConfirm();
-    if (cb) cb();
-  });
-
-  // Init
-  document.getElementById("dailyDate").value = activeDate;
-  document.getElementById("depDate").value = activeDate;
-  document.getElementById("riceDepDate").value = activeDate;
-  document.getElementById("manageDayDate").value = activeDate;
-  document.getElementById("summaryMonth").value = currentMonthStr();
-  document.getElementById("exportMonth").value = currentMonthStr();
-  updateHeader();
-  loadWorkingDay(activeDate);
-  renderDailyList();
-  renderDepositOptions();
-  renderDepositsTable();
-})();
-</script>
-</body>
-</html>
