@@ -327,13 +327,19 @@
   }
   .rice-stepper .step-btn { width: 24px; height: 24px; border-color: #c4b5fd; color: var(--rice); }
 
+  #view-daily { padding-bottom: 64px; }
   .sticky-save {
-    position: sticky;
-    bottom: 66px;
-    z-index: 20;
-    background: rgba(241, 245, 249, 0.94);
-    backdrop-filter: blur(6px);
-    padding: 7px 0 3px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    z-index: 35;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
   }
 
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
