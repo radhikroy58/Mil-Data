@@ -12,13 +12,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Organize Android folder structure
+      - name: Organize Android folder structure & icon
         run: |
           mkdir -p app/src/main/assets app/src/main/java/com/bdmess/mealmanager app/src/main/res/values
           [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           [ -f MainActivity.java ] && mv MainActivity.java app/src/main/java/com/bdmess/mealmanager/MainActivity.java
           [ -f index.html ] && mv index.html app/src/main/assets/index.html
           [ -f strings.xml ] && mv strings.xml app/src/main/res/values/strings.xml
+
+          # Copy custom icon to all mipmap folders (supports icon.png or icon.jpg)
+          ICON_SRC=""
+          [ -f icon.png ] && ICON_SRC="icon.png"
+          [ -z "$ICON_SRC" ] && [ -f icon.jpg ] && ICON_SRC="icon.jpg"
+          if [ -n "$ICON_SRC" ]; then
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "app/src/main/res/$d"
+              cp "$ICON_SRC" "app/src/main/res/$d/ic_launcher.png"
+            done
+          fi
+
           if [ -f "build (1).gradle" ]; then
             if grep -q "applicationId" "build.gradle"; then
               mv "build.gradle" app/build.gradle
@@ -55,5 +67,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MessMealManager-APK
+          name: MilManager-APK
           path: app/build/outputs/apk/debug/app-debug.apk
